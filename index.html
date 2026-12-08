@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Galang Lindu Aji — Electrical Infrastructure, Solar PV & Industrial IoT</title>
-  <meta name="description" content="Executive Portfolio of Galang Lindu Aji — D4 Electrical Engineering, Universitas Negeri Yogyakarta (UNY). Specializing in IEC/PUIL Electrical Installations, Solar PV Energy Systems, and Enterprise IoT Telemetry." />
-  <meta name="keywords" content="Galang Lindu Aji, Electrical Engineering, Solar PV, PLTS, Industrial IoT, ESP32-S3, PUIL, IEC, Universitas Negeri Yogyakarta, UNY, Clean Energy Consultant" />
+  <meta name="description" content="Interactive Executive Portfolio of Galang Lindu Aji — D4 Electrical Engineering, Universitas Negeri Yogyakarta (UNY). Specializing in PUIL/IEC Electrical Installations, Solar PV Microgrids, and Enterprise IoT SCADA." />
+  <meta name="keywords" content="Galang Lindu Aji, Electrical Engineering, Solar PV, PLTS, Industrial IoT, ESP32-S3, PUIL, IEC, Universitas Negeri Yogyakarta, UNY, SCADA" />
   <meta name="author" content="Galang Lindu Aji" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://galangportofolio.vercel.app/" />
 
-  <!-- Open Graph / Executive Social & Google Preview -->
+  <!-- Open Graph / Social & Google Preview -->
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Galang Lindu Aji — Electrical Infrastructure, Solar PV & Industrial IoT" />
-  <meta property="og:description" content="Bridging industrial electrical safety standards with scalable Solar PV energy systems and real-time enterprise IoT telemetry." />
+  <meta property="og:description" content="Interactive Digital Twin Portfolio: PUIL/IEC Control Panels, Solar PV Microgrids, and Real-Time ESP32-S3 IoT Telemetry." />
   <meta property="og:url" content="https://galangportofolio.vercel.app/" />
   <meta property="og:image" content="https://galangportofolio.vercel.app/profil-galang.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -27,54 +27,56 @@
     "name": "Galang Lindu Aji",
     "url": "https://galangportofolio.vercel.app/",
     "image": "https://galangportofolio.vercel.app/profil-galang.jpg",
-    "jobTitle": "Electrical Infrastructure, Solar PV & Industrial IoT Specialist",
+    "jobTitle": "Electrical Infrastructure, Solar PV & Industrial IoT Engineer",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Universitas Negeri Yogyakarta"
     },
     "knowsAbout": [
       "Electrical Installation & Protection Systems (PUIL / IEC)",
-      "Solar Photovoltaic (PLTS) & Off-Grid Microgrids",
+      "Industrial Contactor Control Panels (DOL & Star-Delta)",
+      "Solar Photovoltaic (PLTS) & Lithium 18650 Storage",
       "Enterprise IoT & MQTT Cloud Telemetry (ESP32-S3)",
-      "Power Electronics & High-Gain DC-DC Converters",
-      "Industrial Control Panels & Energy Efficiency"
+      "Power Electronics & High-Gain DC-DC Converters"
     ]
   }
   </script>
 
   <style>
     :root {
-      --bg-main: #060911;
-      --bg-elevated: #0c1220;
-      --bg-card: #101728;
-      --bg-nav: rgba(6, 9, 17, 0.9);
-      --border: rgba(212, 175, 55, 0.22);
+      --bg-main: #050810;
+      --bg-elevated: #0b111e;
+      --bg-card: #0f1626;
+      --bg-nav: rgba(5, 8, 16, 0.88);
+      --border: rgba(212, 175, 55, 0.25);
       --border-subtle: rgba(255, 255, 255, 0.08);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --gold: #d4af37;
-      --gold-light: #f3e5ab;
+      --gold-bright: #f5d76e;
       --emerald: #10b981;
       --sky: #38bdf8;
       --danger: #ef4444;
-      --shadow-exec: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --shadow-exec: 0 28px 70px rgba(0, 0, 0, 0.65);
+      --glow-spot: rgba(212, 175, 55, 0.14);
       --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
       --font-serif: Georgia, 'Times New Roman', serif;
       --font-mono: 'Consolas', 'Courier New', monospace;
     }
 
-    body.executive-light {
-      --bg-main: #f8fafc;
+    body.ivory-mode {
+      --bg-main: #f4f6f9;
       --bg-elevated: #ffffff;
       --bg-card: #ffffff;
-      --bg-nav: rgba(248, 250, 252, 0.92);
-      --border: rgba(180, 138, 30, 0.35);
-      --border-subtle: #e2e8f0;
+      --bg-nav: rgba(244, 246, 249, 0.92);
+      --border: rgba(166, 124, 0, 0.35);
+      --border-subtle: #dde3ec;
       --text-main: #0f172a;
       --text-muted: #475569;
-      --gold: #a67c00;
-      --gold-light: #785900;
-      --shadow-exec: 0 16px 40px rgba(15, 23, 42, 0.08);
+      --gold: #9a7000;
+      --gold-bright: #7a5800;
+      --shadow-exec: 0 18px 45px rgba(15, 23, 42, 0.09);
+      --glow-spot: rgba(166, 124, 0, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -91,123 +93,151 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    #scrollBar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 100;
+      background: linear-gradient(90deg, var(--gold), var(--emerald), var(--sky));
+    }
 
-    /* Top Executive Accent Bar */
-    .top-bar {
-      background: linear-gradient(90deg, #0b1120, #162038, #0b1120);
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Executive Ticker */
+    .exec-ticker {
+      background: linear-gradient(90deg, #080d1a, #121c33, #080d1a);
       border-bottom: 1px solid var(--border);
       padding: 7px 0;
-      font-size: 11.5px;
-      letter-spacing: 0.8px;
+      font-size: 11px;
+      letter-spacing: 0.9px;
       color: #cbd5e1;
     }
-    .top-bar-inner {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    .ticker-inner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .top-status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--gold-light); }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    .ticker-badge { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-bright); font-weight: 600; }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald); animation: blink 1.8s infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-    /* Header / Navigation */
+    /* Navigation */
     header {
-      position: sticky; top: 0; z-index: 50;
+      position: sticky; top: 0; z-index: 60;
       background: var(--bg-nav);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-subtle);
     }
     .nav-inner {
       display: flex; align-items: center; justify-content: space-between;
       height: 76px; gap: 16px;
     }
-    .monogram-wrap { display: flex; align-items: center; gap: 14px; }
-    .monogram {
-      width: 44px; height: 44px; border-radius: 8px;
+    .brand-lockup { display: flex; align-items: center; gap: 14px; }
+    .crest {
+      width: 44px; height: 44px; border-radius: 9px;
       border: 1.5px solid var(--gold);
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.03));
-      color: var(--gold);
-      font-family: var(--font-serif); font-weight: 700; font-size: 16px; letter-spacing: 1px;
-      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.03));
+      color: var(--gold); font-family: var(--font-serif); font-weight: 700; font-size: 16px;
+      display: flex; align-items: center; justify-content: center; letter-spacing: 1px;
     }
-    .brand-name { font-weight: 700; font-size: 17px; letter-spacing: 0.3px; }
-    .brand-tagline { font-size: 11.5px; color: var(--gold); letter-spacing: 0.8px; text-transform: uppercase; font-weight: 600; }
+    .brand-title { font-weight: 700; font-size: 17px; }
+    .brand-sub { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
 
-    .nav-links { display: flex; gap: 26px; font-size: 13.5px; color: var(--text-muted); font-weight: 500; }
-    .nav-links a { transition: color 0.2s; }
-    .nav-links a:hover { color: var(--gold); }
+    .nav-menu { display: flex; gap: 24px; font-size: 13.5px; color: var(--text-muted); font-weight: 500; }
+    .nav-menu a:hover { color: var(--gold); }
 
-    .nav-controls { display: flex; align-items: center; gap: 10px; }
-    .btn-exec-sm {
-      padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    .nav-tools { display: flex; align-items: center; gap: 8px; }
+    .tool-btn {
+      padding: 7px 13px; border-radius: 6px; font-size: 12px; font-weight: 600;
       border: 1px solid var(--border); color: var(--text-main); background: var(--bg-card);
-      letter-spacing: 0.4px; transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
     }
-    .btn-exec-sm:hover { border-color: var(--gold); color: var(--gold); }
+    .tool-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .kbd {
+      font-family: var(--font-mono); font-size: 10px; padding: 1px 5px;
+      border-radius: 4px; background: rgba(148, 163, 184, 0.16); color: var(--text-muted);
+    }
 
-    /* Hero Section */
+    /* Interactive Spotlight Surface */
+    .lux-card {
+      position: relative; overflow: hidden;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .lux-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--glow-spot), transparent 65%);
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .lux-card:hover::before { opacity: 1; }
+    .lux-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow-exec); }
+
+    /* Hero Section with Interactive Neural Grid Canvas */
     .hero {
-      position: relative; padding: 76px 0 72px;
+      position: relative; padding: 74px 0 68px;
       border-bottom: 1px solid var(--border-subtle);
-      background: radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.08), transparent 45%),
-                  radial-gradient(circle at 10% 80%, rgba(16, 185, 129, 0.05), transparent 45%);
+      overflow: hidden;
+    }
+    #gridCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; opacity: 0.45;
     }
     .hero-grid {
-      display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 48px; align-items: center;
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1.32fr 0.92fr; gap: 48px; align-items: center;
     }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
       color: var(--gold); margin-bottom: 14px;
     }
     .hero h1 {
-      font-family: var(--font-serif);
-      font-size: 52px; font-weight: 700; line-height: 1.08; letter-spacing: -0.4px;
-      margin-bottom: 14px;
+      font-family: var(--font-serif); font-size: 54px; font-weight: 700;
+      line-height: 1.06; letter-spacing: -0.4px; margin-bottom: 14px;
     }
-    .hero-subtitle {
-      font-size: 20px; font-weight: 600; color: var(--text-main); margin-bottom: 18px;
+    .hero-role {
+      font-size: 19.5px; font-weight: 600; color: var(--text-main); margin-bottom: 16px; min-height: 30px;
     }
-    .hero-subtitle span { color: var(--gold); }
-    .hero-summary {
-      font-size: 15.5px; color: var(--text-muted); max-width: 620px; margin-bottom: 30px;
+    .hero-role span { color: var(--gold); }
+    .hero-desc {
+      font-size: 15.5px; color: var(--text-muted); max-width: 620px; margin-bottom: 28px;
     }
-    .hero-summary strong { color: var(--text-main); font-weight: 600; }
+    .hero-desc strong { color: var(--text-main); }
 
-    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
     .btn-gold {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 13px 24px; border-radius: 7px; font-weight: 700; font-size: 13.5px;
-      background: linear-gradient(135deg, #d4af37, #b8860b); color: #060911;
-      letter-spacing: 0.4px; box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 22px; border-radius: 7px; font-weight: 700; font-size: 13.5px;
+      background: linear-gradient(135deg, #d4af37, #b5850b); color: #050810;
+      letter-spacing: 0.3px; box-shadow: 0 8px 25px rgba(212, 175, 55, 0.28); transition: 0.2s;
     }
-    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212, 175, 55, 0.35); }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 13px 22px; border-radius: 7px; font-weight: 600; font-size: 13.5px;
+    .btn-gold:hover { transform: translateY(-2px); }
+    .btn-outline-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 20px; border-radius: 7px; font-weight: 600; font-size: 13.5px;
       border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main);
       transition: 0.2s;
     }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-outline-gold:hover { border-color: var(--gold); color: var(--gold); }
 
-    .kpi-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      padding-top: 24px; border-top: 1px solid var(--border-subtle); max-width: 600px;
+    .kpi-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      padding-top: 22px; border-top: 1px solid var(--border-subtle); max-width: 600px;
     }
-    .kpi-val { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--gold); }
-    .kpi-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .kpi-num { font-family: var(--font-serif); font-size: 21px; font-weight: 700; color: var(--gold); }
+    .kpi-text { font-size: 12px; color: var(--text-muted); }
 
-    /* Executive Portrait Card */
+    /* 3D Interactive Executive Portrait Frame */
+    .tilt-stage { perspective: 1000px; }
     .portrait-card {
-      background: var(--bg-card);
+      background: linear-gradient(165deg, var(--bg-card), var(--bg-elevated));
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 16px; padding: 16px;
       box-shadow: var(--shadow-exec);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
     }
     .portrait-frame {
-      position: relative; border-radius: 10px; overflow: hidden;
-      aspect-ratio: 1 / 1; background: #0a0f1c;
-      border: 1px solid var(--border-subtle);
+      position: relative; border-radius: 11px; overflow: hidden;
+      aspect-ratio: 1 / 1; background: #0a0f1c; border: 1px solid var(--border-subtle);
     }
     .portrait-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .portrait-fallback {
@@ -215,414 +245,488 @@
       align-items: center; justify-content: center; text-align: center;
       padding: 20px; background: #0d1424; color: #cbd5e1; font-size: 13px;
     }
-    .portrait-caption {
-      margin-top: 14px; padding: 12px 14px; border-radius: 8px;
+    .hud-overlay {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; pointer-events: none;
+    }
+    .hud-chip {
+      background: rgba(5, 8, 16, 0.82); backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.4); color: #f8fafc;
+      font-family: var(--font-mono); font-size: 10px; padding: 4px 9px; border-radius: 5px;
+    }
+    .portrait-footer {
+      margin-top: 14px; padding: 12px 14px; border-radius: 9px;
       background: var(--bg-elevated); border: 1px solid var(--border-subtle);
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .portrait-caption strong { font-size: 14px; display: block; }
-    .portrait-caption span { font-size: 11.5px; color: var(--text-muted); }
-    .credential-pill {
-      padding: 4px 10px; border-radius: 5px; font-size: 11px; font-weight: 700;
+    .portrait-footer strong { font-size: 14.5px; display: block; }
+    .portrait-footer span { font-size: 11.5px; color: var(--text-muted); }
+    .badge-gold {
+      padding: 4px 10px; border-radius: 5px; font-size: 10.5px; font-weight: 700;
       border: 1px solid var(--border); color: var(--gold); background: rgba(212, 175, 55, 0.08);
       white-space: nowrap;
     }
 
     /* Sections */
-    section { padding: 74px 0; border-bottom: 1px solid var(--border-subtle); }
-    .sec-header { margin-bottom: 40px; }
+    section { padding: 72px 0; border-bottom: 1px solid var(--border-subtle); }
+    .sec-head { margin-bottom: 38px; }
     .sec-kicker {
       font-size: 11.5px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
       color: var(--gold); margin-bottom: 8px;
     }
-    .sec-header h2 {
-      font-family: var(--font-serif); font-size: 32px; font-weight: 700; margin-bottom: 10px;
-    }
-    .sec-header p { font-size: 15px; color: var(--text-muted); max-width: 720px; }
+    .sec-head h2 { font-family: var(--font-serif); font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+    .sec-head p { font-size: 15px; color: var(--text-muted); max-width: 740px; }
 
-    /* Strategic Pillars (3 Columns) */
+    /* Strategic Pillars */
     .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .pillar-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: 12px; padding: 28px; transition: border-color 0.25s, transform 0.25s;
-    }
-    .pillar-card:hover { border-color: var(--gold); transform: translateY(-3px); }
-    .pillar-num {
-      font-family: var(--font-serif); font-size: 14px; font-weight: 700;
-      color: var(--gold); margin-bottom: 12px; letter-spacing: 1px;
-    }
+    .pillar-card { border-radius: 13px; padding: 26px; }
+    .pillar-idx { font-family: var(--font-serif); font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 10px; letter-spacing: 1px; }
     .pillar-card h3 { font-size: 18px; margin-bottom: 10px; }
     .pillar-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
-    .pillar-list { list-style: none; font-size: 13px; color: var(--text-main); }
+    .pillar-list { list-style: none; font-size: 13px; }
     .pillar-list li {
       padding: 6px 0; border-top: 1px solid var(--border-subtle);
       display: flex; align-items: center; gap: 8px;
     }
-    .pillar-list li::before { content: "▪"; color: var(--gold); font-size: 12px; }
+    .pillar-list li::before { content: "◆"; color: var(--gold); font-size: 9px; }
 
-    /* Interactive Boardroom Simulator */
-    .boardroom-panel {
+    /* Digital Twin Sandbox (4 Interactive Engineering Modules) */
+    .twin-shell {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 28px; box-shadow: var(--shadow-exec);
+      border-radius: 16px; padding: 28px; box-shadow: var(--shadow-exec);
     }
-    .tab-strip {
-      display: flex; flex-wrap: wrap; gap: 10px;
+    .twin-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
       border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px; margin-bottom: 24px;
     }
-    .exec-tab {
-      padding: 9px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    .twin-tab {
+      padding: 9px 16px; border-radius: 7px; font-size: 13px; font-weight: 600;
       color: var(--text-muted); border: 1px solid transparent; transition: 0.2s;
     }
-    .exec-tab.active {
-      color: var(--gold); border-color: var(--border); background: rgba(212, 175, 55, 0.08);
+    .twin-tab.active {
+      color: var(--gold); border-color: var(--border); background: rgba(212, 175, 55, 0.1);
     }
-    .tab-view { display: none; }
-    .tab-view.active { display: block; }
+    .twin-pane { display: none; }
+    .twin-pane.active { display: block; }
 
-    .sim-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
-    .sim-box {
+    .twin-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 24px; align-items: start; }
+    .twin-box {
       background: var(--bg-elevated); border: 1px solid var(--border-subtle);
-      border-radius: 10px; padding: 20px;
+      border-radius: 11px; padding: 20px;
     }
-    .sim-box h4 {
-      font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 14px;
+    .twin-box h4 {
+      font-size: 11.5px; letter-spacing: 1.3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px; font-family: var(--font-mono);
     }
-    .slider-group { margin-bottom: 16px; }
-    .slider-group label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .ctrl-group { margin-bottom: 15px; }
+    .ctrl-group label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
     input[type="range"] { width: 100%; accent-color: var(--gold); }
 
-    .breaker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .breaker-btn {
-      padding: 11px 12px; border-radius: 7px; text-align: left;
+    .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .sw-card {
+      padding: 11px 12px; border-radius: 8px; text-align: left;
       border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-main);
-      font-size: 12px; font-weight: 600;
+      font-size: 12px; font-weight: 600; transition: 0.15s;
     }
-    .breaker-btn.closed { border-color: rgba(16, 185, 129, 0.45); }
-    .breaker-btn.tripped { border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.08); }
+    .sw-card.ok { border-color: rgba(16, 185, 129, 0.5); }
+    .sw-card.trip { border-color: rgba(239, 68, 68, 0.65); background: rgba(239, 68, 68, 0.1); }
 
-    .kpi-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .kpi-tile {
+    .stat-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-tile {
       background: var(--bg-card); border: 1px solid var(--border-subtle);
-      padding: 12px; border-radius: 8px;
+      padding: 11px 12px; border-radius: 8px;
     }
-    .kpi-tile span { display: block; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .kpi-tile strong { font-size: 18px; font-family: var(--font-mono); color: var(--text-main); }
+    .stat-tile span { display: block; font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-tile strong { font-size: 17px; font-family: var(--font-mono); color: var(--text-main); }
 
-    .ch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .ch-btn {
+    .relay-8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .r-btn {
       padding: 10px 6px; border-radius: 6px; font-size: 11.5px; font-family: var(--font-mono);
       border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-muted);
     }
-    .ch-btn.on { border-color: var(--gold); color: var(--gold); background: rgba(212, 175, 55, 0.1); font-weight: 700; }
+    .r-btn.on { border-color: var(--gold); color: var(--gold); background: rgba(212, 175, 55, 0.12); font-weight: 700; }
 
-    /* Case Studies (Executive Portfolio) */
-    .filter-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
-    .flt-btn {
+    /* Industrial Panel Controls */
+    .panel-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .ind-btn {
+      padding: 10px 16px; border-radius: 7px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+      border: 1px solid var(--border-subtle); color: #fff;
+    }
+    .ind-start { background: #059669; }
+    .ind-stop { background: #dc2626; }
+    .ind-trip { background: #d97706; }
+    .ind-reset { background: #334155; }
+
+    /* Case Studies */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .flt-chip {
       padding: 7px 16px; border-radius: 6px; font-size: 12.5px; font-weight: 600;
       border: 1px solid var(--border-subtle); color: var(--text-muted); background: var(--bg-card);
     }
-    .flt-btn.active { background: var(--gold); color: #060911; border-color: var(--gold); }
+    .flt-chip.active { background: var(--gold); color: #050810; border-color: var(--gold); }
 
     .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .case-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: 0.2s;
-    }
-    .case-card:hover { border-color: var(--gold); }
-    .case-domain { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+    .case-card { border-radius: 13px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .case-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
     .case-card h3 { font-size: 18.5px; margin-bottom: 10px; }
     .case-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; }
-    .roi-box {
+    .outcome-bar {
       font-size: 12.5px; padding: 8px 12px; border-radius: 6px;
-      background: rgba(16, 185, 129, 0.08); border-left: 3px solid var(--emerald);
+      background: rgba(16, 185, 129, 0.09); border-left: 3px solid var(--emerald);
       color: var(--text-main); margin-bottom: 14px;
     }
-    .case-foot {
+    .case-bottom {
       display: flex; justify-content: space-between; align-items: center;
       padding-top: 14px; border-top: 1px solid var(--border-subtle);
     }
 
-    /* Executive Consultation / Contact */
-    .exec-cta-box {
+    /* Executive CTA */
+    .exec-banner {
       background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 36px;
+      border: 1px solid var(--border); border-radius: 15px; padding: 36px;
       display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center;
     }
 
-    /* Modal */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(3, 6, 12, 0.85);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    /* Modals & Executive AI/CLI Assistant */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(3, 5, 10, 0.86);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 110;
     }
-    .modal-overlay.open { display: flex; }
-    .modal-card {
+    .modal-bg.open { display: flex; }
+    .modal-panel {
       background: var(--bg-card); border: 1px solid var(--gold);
-      border-radius: 14px; max-width: 640px; width: 100%; padding: 28px;
+      border-radius: 14px; max-width: 660px; width: 100%; padding: 26px;
       max-height: 86vh; overflow-y: auto; box-shadow: var(--shadow-exec);
     }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .brief-sec {
+    .modal-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+    .console-box {
+      background: #04070f; color: #e2e8f0; font-family: var(--font-mono);
+      border: 1px solid #1e293b; border-radius: 10px; padding: 16px; font-size: 13px;
+    }
+    .console-log { max-height: 230px; overflow-y: auto; margin-bottom: 12px; line-height: 1.55; }
+    .quick-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .qp-btn {
+      font-size: 11px; padding: 4px 10px; border-radius: 5px;
+      background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-bright); font-family: var(--font-sans);
+    }
+    .console-input-line { display: flex; align-items: center; gap: 8px; border-top: 1px solid #1e293b; padding-top: 10px; }
+    .console-input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: #f8fafc; font-family: var(--font-mono); font-size: 13px;
+    }
+
+    .brief-block {
       background: var(--bg-elevated); border: 1px solid var(--border-subtle);
       border-radius: 8px; padding: 14px; margin-bottom: 12px; font-size: 13.5px;
     }
-    .brief-sec strong {
+    .brief-block strong {
       display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
       color: var(--gold); margin-bottom: 4px;
     }
-    .brief-list { padding-left: 18px; margin-top: 6px; font-size: 13px; }
-    .brief-list li { margin-bottom: 5px; }
+    .brief-ul { padding-left: 18px; margin-top: 6px; font-size: 13px; }
+    .brief-ul li { margin-bottom: 5px; }
 
     footer { padding: 38px 0; text-align: center; color: var(--text-muted); font-size: 13px; }
 
     @media (max-width: 920px) {
-      .hero-grid, .pillars-grid, .sim-layout, .cases-grid, .exec-cta-box { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+      .hero-grid, .pillars-grid, .twin-grid, .cases-grid, .exec-banner { grid-template-columns: 1fr; }
+      .nav-menu { display: none; }
       .hero h1 { font-size: 38px; }
     }
     @media print {
-      .top-bar, header, .cta-row, #simulator, .filter-strip, .case-foot button { display: none !important; }
+      #scrollBar, .exec-ticker, header, #gridCanvas, .cta-group, #twin, .filter-row, .case-bottom button { display: none !important; }
       body { background: #fff !important; color: #000 !important; }
-      .hero, section { padding: 20px 0; border-color: #ccc; }
-      .pillar-card, .case-card, .portrait-card, .exec-cta-box { border: 1px solid #ccc; background: #fff; color: #000; box-shadow: none; }
+      .hero, section { padding: 18px 0; border-color: #ccc; }
+      .lux-card, .portrait-card, .exec-banner { border: 1px solid #ccc; background: #fff; color: #000; box-shadow: none; }
     }
   </style>
 </head>
 <body>
+  <div id="scrollBar"></div>
 
-  <!-- Top Executive Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-status">
-        <span class="status-dot"></span>
-        <span data-i18n="topAvail">AVAILABLE FOR GLOBAL ENGINEERING ROLES, CLEAN-TECH INTERNSHIPS & TECHNICAL COLLABORATION</span>
+  <!-- Executive Ticker -->
+  <div class="exec-ticker">
+    <div class="container ticker-inner">
+      <div class="ticker-badge">
+        <span class="live-dot"></span>
+        <span data-i18n="tickerText">OPEN FOR GLOBAL ENGINEERING ROLES, SOLAR CLEAN-TECH &amp; INDUSTRIAL IOT COLLABORATION</span>
       </div>
-      <div>Yogyakarta, Indonesia • UTC+7</div>
+      <div>Yogyakarta, Indonesia • Built Zero-Dependency Interactive Architecture</div>
     </div>
   </div>
 
-  <!-- Navigation -->
+  <!-- Header -->
   <header>
     <div class="container nav-inner">
-      <a href="#overview" class="monogram-wrap">
-        <div class="monogram">GLA</div>
+      <a href="#overview" class="brand-lockup">
+        <div class="crest">GLA</div>
         <div>
-          <div class="brand-name">Galang Lindu Aji</div>
-          <div class="brand-tagline" data-i18n="navTag">Electrical • Solar PV • IoT</div>
+          <div class="brand-title">Galang Lindu Aji</div>
+          <div class="brand-sub" data-i18n="navSub">Electrical • Solar PV • IoT</div>
         </div>
       </a>
 
-      <nav class="nav-links">
-        <a href="#competencies" data-i18n="navComp">Core Pillars</a>
-        <a href="#simulator" data-i18n="navSim">Executive Lab</a>
-        <a href="#portfolio" data-i18n="navPort">Case Studies</a>
-        <a href="#connect" data-i18n="navConn">Connect</a>
+      <nav class="nav-menu">
+        <a href="#pillars" data-i18n="navPillars">Strategic Pillars</a>
+        <a href="#twin" data-i18n="navTwin">Digital Twin Lab</a>
+        <a href="#portfolio" data-i18n="navCases">Case Studies</a>
+        <a href="#connect" data-i18n="navConnect">Connect</a>
       </nav>
 
-      <div class="nav-controls">
-        <button class="btn-exec-sm" onclick="openExecBrief()" data-i18n="btnBrief">Executive Brief</button>
-        <button class="btn-exec-sm" onclick="toggleTheme()" title="Switch Dark / Ivory Theme">Theme</button>
-        <button class="btn-exec-sm" id="langBtn" onclick="toggleLang()">EN / ID</button>
+      <div class="nav-tools">
+        <button class="tool-btn" onclick="openConsole()" title="Interactive Interview & CLI Console">
+          <span>&gt;_ Interview Console</span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button class="tool-btn" onclick="toggleTheme()" title="Switch Dark / Ivory Theme">Theme</button>
+        <button class="tool-btn" id="langBtn" onclick="toggleLang()">EN / ID</button>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section id="overview" class="hero">
+    <canvas id="gridCanvas"></canvas>
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow" data-i18n="heroEyebrow">
+        <div class="eyebrow" data-i18n="heroUni">
           Universitas Negeri Yogyakarta • D4 Electrical Engineering
         </div>
         <h1>Galang Lindu Aji</h1>
-        <div class="hero-subtitle" data-i18n="heroSub">
-          <span>Electrical Infrastructure Specialist</span> &amp; Clean-Tech Solar / IoT Engineer
+        <div class="hero-role">
+          <span id="roleRotator">Electrical Infrastructure Specialist &amp; Clean-Tech Solar / IoT Engineer</span>
         </div>
-        <p class="hero-summary" data-i18n="heroDesc">
-          Delivering high-reliability <strong>Electrical Installations &amp; Protection Systems</strong> compliant with <strong>PUIL / IEC</strong> standards, while spearheading forward-looking solutions in <strong>Solar Photovoltaic (PLTS) Microgrids</strong> and <strong>Enterprise IoT Telemetry (ESP32-S3)</strong> for sustainable industrial operations.
+        <p class="hero-desc" data-i18n="heroSummary">
+          Engineering high-reliability <strong>Electrical Installations &amp; Protection Systems</strong> compliant with <strong>PUIL / IEC</strong> standards, while driving future-ready innovation in <strong>Solar Photovoltaic (PLTS) Microgrids</strong> and <strong>Enterprise IoT SCADA (ESP32-S3)</strong>.
         </p>
 
-        <div class="cta-row">
-          <a href="#portfolio" class="btn-gold" data-i18n="ctaCases">Explore Engineering Case Studies</a>
-          <a href="#simulator" class="btn-ghost" data-i18n="ctaSim">Launch Solar &amp; IoT Simulation</a>
-          <button class="btn-ghost" onclick="window.print()" data-i18n="ctaPdf">Download Executive Dossier</button>
+        <div class="cta-group">
+          <a href="#twin" class="btn-gold" data-i18n="ctaTwin">Launch Interactive Digital Twin</a>
+          <button class="btn-outline-gold" onclick="openConsole()" data-i18n="ctaAsk">Ask Interview Console</button>
+          <button class="btn-outline-gold" onclick="window.print()" data-i18n="ctaPdf">Save Executive PDF</button>
         </div>
 
-        <div class="kpi-strip">
+        <div class="kpi-row">
           <div>
-            <div class="kpi-val">PUIL / IEC</div>
-            <div class="kpi-lbl" data-i18n="kpi1">Safety &amp; Protection Compliance</div>
+            <div class="kpi-num">PUIL / IEC</div>
+            <div class="kpi-text" data-i18n="kpi1">Industrial Protection &amp; SLD</div>
           </div>
           <div>
-            <div class="kpi-val">Solar PV</div>
-            <div class="kpi-lbl" data-i18n="kpi2">Strategic Clean-Energy Focus</div>
+            <div class="kpi-num">Solar PV</div>
+            <div class="kpi-text" data-i18n="kpi2">Strategic Clean-Energy Vision</div>
           </div>
           <div>
-            <div class="kpi-val">End-to-End</div>
-            <div class="kpi-lbl" data-i18n="kpi3">Field Wiring to Cloud SCADA</div>
+            <div class="kpi-num">0-Dependency</div>
+            <div class="kpi-text" data-i18n="kpi3">Custom Hardware &amp; Web Stack</div>
           </div>
         </div>
       </div>
 
-      <!-- Portrait Card -->
-      <div class="portrait-card">
-        <div class="portrait-frame">
-          <img
-            src="profil-galang.jpg"
-            alt="Galang Lindu Aji — D4 Electrical Engineering Universitas Negeri Yogyakarta"
-            onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='flex';"
-          />
-          <div id="imgFallback" class="portrait-fallback">
-            <strong>Executive Portrait Ready</strong>
-            <p style="margin-top:6px;">Upload your photo as <code>profil-galang.jpg</code> in the GitHub repository root to display here.</p>
+      <!-- 3D Tilt Executive Portrait -->
+      <div class="tilt-stage" id="tiltStage">
+        <div class="portrait-card" id="portraitCard">
+          <div class="portrait-frame">
+            <img
+              src="profil-galang.jpg"
+              alt="Galang Lindu Aji — D4 Electrical Engineering Universitas Negeri Yogyakarta"
+              onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='flex';"
+            />
+            <div id="imgFallback" class="portrait-fallback">
+              <strong>Executive Portrait Ready</strong>
+              <p style="margin-top:6px;">Upload your photo as <code>profil-galang.jpg</code> in the GitHub repository root to display here.</p>
+            </div>
+            <div class="hud-overlay">
+              <span class="hud-chip">UNY • D4 ELECTRICAL</span>
+              <span class="hud-chip" style="color:#10b981;">● VERIFIED LAB</span>
+            </div>
           </div>
-        </div>
-        <div class="portrait-caption">
-          <div>
-            <strong>Galang Lindu Aji</strong>
-            <span data-i18n="capSub">D4 Electrical Engineering — UNY</span>
+          <div class="portrait-footer">
+            <div>
+              <strong>Galang Lindu Aji</strong>
+              <span data-i18n="capSub">Electrical &amp; Solar PV Systems</span>
+            </div>
+            <div class="badge-gold">EXECUTIVE DOSSIER</div>
           </div>
-          <div class="credential-pill">CLEAN-TECH &amp; POWER</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Strategic Core Pillars -->
-  <section id="competencies">
+  <!-- Strategic Pillars -->
+  <section id="pillars">
     <div class="container">
-      <div class="sec-header">
-        <div class="sec-kicker" data-i18n="sec1Kick">01 // STRATEGIC CAPABILITIES</div>
-        <h2 data-i18n="sec1Title">Core Engineering Pillars &amp; Clean-Energy Vision</h2>
-        <p data-i18n="sec1Desc">Combining disciplined field execution in industrial power distribution with next-generation renewable energy systems and real-time digital monitoring.</p>
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="sec1K">01 // CORE COMPETENCIES &amp; STRATEGIC VISION</div>
+        <h2 data-i18n="sec1T">Three Pillars of Engineering Execution</h2>
+        <p data-i18n="sec1D">Uniting disciplined industrial electrical wiring with scalable solar energy architectures and custom real-time telemetry software.</p>
       </div>
 
       <div class="pillars-grid">
-        <div class="pillar-card">
-          <div class="pillar-num">PILLAR I</div>
-          <h3 data-i18n="p1Title">Electrical Installation &amp; Protection</h3>
-          <p data-i18n="p1Desc">Precision execution of low-voltage distribution boards, industrial motor control panels, and fault-resilient protection schemes.</p>
+        <div class="pillar-card lux-card">
+          <div class="pillar-idx">PILLAR I // POWER INFRASTRUCTURE</div>
+          <h3 data-i18n="p1T">Electrical Installation &amp; Protection</h3>
+          <p data-i18n="p1D">Hands-on execution of low-voltage distribution boards, industrial contactor motor controls, and fault-resilient protection circuits.</p>
           <ul class="pillar-list">
             <li>Magnetic Contactor &amp; Thermal Overload (TOR) Panels</li>
             <li>3-Phase &amp; 1-Phase MCB Selective Coordination</li>
-            <li>Single Line Diagrams (SLD) &amp; PUIL Compliance</li>
+            <li>Single Line Diagrams (SLD) &amp; PUIL / IEC Compliance</li>
             <li>Phase-to-Neutral &amp; Grounding Integrity Audits</li>
           </ul>
         </div>
 
-        <div class="pillar-card">
-          <div class="pillar-num">PILLAR II — FUTURE FOCUS</div>
-          <h3 data-i18n="p2Title">Solar PV (PLTS) &amp; Energy Storage</h3>
-          <p data-i18n="p2Desc">Committed to accelerating the clean-energy transition through resilient off-grid and hybrid photovoltaic power architectures.</p>
+        <div class="pillar-card lux-card">
+          <div class="pillar-idx">PILLAR II // FUTURE CLEAN-TECH FOCUS</div>
+          <h3 data-i18n="p2T">Solar PV (PLTS) &amp; Energy Storage</h3>
+          <p data-i18n="p2D">Dedicated to advancing clean-energy adoption through resilient off-grid and hybrid solar photovoltaic power systems.</p>
           <ul class="pillar-list">
-            <li>Off-Grid &amp; Hybrid Solar Array Architecture</li>
+            <li>Off-Grid &amp; Hybrid Solar Array Design</li>
             <li>MPPT Charge Control &amp; 18650 Lithium Battery Packs</li>
             <li>High-Gain DC-DC Power Conversion (PSIM Verified)</li>
-            <li>Load Profiling &amp; Energy Yield Optimization</li>
+            <li>Yield Forecasting &amp; Carbon Reduction Analytics</li>
           </ul>
         </div>
 
-        <div class="pillar-card">
-          <div class="pillar-num">PILLAR III</div>
-          <h3 data-i18n="p3Title">Industrial IoT &amp; Web Telemetry</h3>
-          <p data-i18n="p3Desc">Bridging physical electrical assets with cloud analytics, remote actuation, and executive real-time dashboards.</p>
+        <div class="pillar-card lux-card">
+          <div class="pillar-idx">PILLAR III // FULL-STACK TELEMETRY</div>
+          <h3 data-i18n="p3T">Industrial IoT &amp; Custom SCADA Web</h3>
+          <p data-i18n="p3D">Connecting physical electrical hardware with cloud MQTT pipelines, voice actuation, and custom-coded browser dashboards.</p>
           <ul class="pillar-list">
-            <li>ESP32-S3 Edge Controllers &amp; Multi-Sensor Arrays</li>
+            <li>ESP32-S3 Edge Controllers &amp; Multi-Rail DC Sensors</li>
             <li>EMQX / HiveMQ Serverless MQTT Telemetry</li>
-            <li>Custom-Built Web Interfaces &amp; Watt Analytics</li>
-            <li>Bilingual Voice Control &amp; Automated Alerts</li>
+            <li>Zero-Framework HTML5 Canvas SCADA Interfaces</li>
+            <li>Bilingual Voice Control &amp; Fault Annunciation</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Boardroom Lab -->
-  <section id="simulator">
+  <!-- Interactive Digital Twin Sandbox -->
+  <section id="twin">
     <div class="container">
-      <div class="sec-header">
-        <div class="sec-kicker" data-i18n="sec2Kick">02 // INTERACTIVE ENGINEERING SANDBOX</div>
-        <h2 data-i18n="sec2Title">Live Solar Yield, Protection &amp; IoT Simulator</h2>
-        <p data-i18n="sec2Desc">Demonstrating real-time system logic, breaker isolation protocols, and enterprise telemetry architecture directly in your browser.</p>
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="sec2K">02 // LIVE INTERACTIVE DIGITAL TWIN</div>
+        <h2 data-i18n="sec2T">Test Real-Time Solar Microgrid, Control Panel &amp; IoT SCADA</h2>
+        <p data-i18n="sec2D">Experience live engineering logic directly in your browser—trip circuit breakers, simulate short-circuit faults, test a 3-phase contactor motor panel, or trigger SCADA alarms.</p>
       </div>
 
-      <div class="boardroom-panel">
-        <div class="tab-strip">
-          <button class="exec-tab active" onclick="switchExecTab('solar', this)">1. Solar PV Yield &amp; Protection Logic</button>
-          <button class="exec-tab" onclick="switchExecTab('iot', this)">2. Enterprise IoT Load Telemetry</button>
-          <button class="exec-tab" onclick="switchExecTab('conv', this)">3. High-Gain DC-DC Converter Analysis</button>
+      <div class="twin-shell">
+        <div class="twin-tabs">
+          <button class="twin-tab active" onclick="openTwinTab('solar', this)">1. Solar PV Microgrid &amp; ROI Twin</button>
+          <button class="twin-tab" onclick="openTwinTab('panel', this)">2. 3-Phase Contactor Control Panel</button>
+          <button class="twin-tab" onclick="openTwinTab('iot', this)">3. Galtech IoT SCADA &amp; Fault Test</button>
+          <button class="twin-tab" onclick="openTwinTab('conv', this)">4. High-Gain DC-DC Oscilloscope</button>
         </div>
 
-        <!-- View 1: Solar PV -->
-        <div id="view-solar" class="tab-view active">
-          <div class="sim-layout">
-            <div class="sim-box">
-              <h4>Solar Irradiance &amp; Breaker Controls</h4>
-              <div class="slider-group">
-                <label><span>Solar Irradiance (3x PV Array)</span><strong id="irrLabel">900 W/m²</strong></label>
-                <input type="range" id="irrInput" min="150" max="1000" value="900" oninput="calcSolar()" />
+        <!-- Tab 1: Solar PV Digital Twin -->
+        <div id="twin-solar" class="twin-pane active">
+          <div class="twin-grid">
+            <div class="twin-box">
+              <h4>Solar Array Irradiance &amp; Breaker Isolation</h4>
+              <div class="ctrl-group">
+                <label><span>Solar Irradiance (3x PV Array)</span><strong id="irrLabel">920 W/m²</strong></label>
+                <input type="range" id="irrInput" min="150" max="1000" value="920" oninput="updateSolarTwin()" />
               </div>
-              <div class="breaker-grid">
-                <button id="bkr3" class="breaker-btn closed" onclick="toggleBreaker('bkr3')">
+              <div class="btn-row-2">
+                <button id="bkr3" class="sw-card ok" onclick="toggleBreaker('bkr3')">
                   3-Phase PV Breaker<br><span style="color:var(--emerald)">CLOSED (ONLINE)</span>
                 </button>
-                <button id="bkr1" class="breaker-btn closed" onclick="toggleBreaker('bkr1')">
+                <button id="bkr1" class="sw-card ok" onclick="toggleBreaker('bkr1')">
                   1-Phase Load Breaker<br><span style="color:var(--emerald)">CLOSED (ONLINE)</span>
                 </button>
               </div>
-              <div class="kpi-grid-2">
-                <div class="kpi-tile"><span>PV Power Input</span><strong id="pvPowerOut">270.0 W</strong></div>
-                <div class="kpi-tile"><span>18650 Bank Voltage</span><strong id="bankVoltOut">13.5 V</strong></div>
-                <div class="kpi-tile"><span>Est. Daily Yield (4.5h)</span><strong id="dailyYieldOut">1.22 kWh</strong></div>
-                <div class="kpi-tile"><span>Safety Status</span><strong id="safetyOut" style="font-size:13px; color:var(--emerald);">COMPLIANT</strong></div>
+              <button class="tool-btn" onclick="injectSolarFault()" style="width:100%; justify-content:center; margin-bottom:14px; border-color:rgba(239,68,68,0.5); color:var(--danger);">
+                ⚡ Simulate Overcurrent Fault Trip Test
+              </button>
+              <div class="stat-grid-2">
+                <div class="stat-tile"><span>PV Power Input</span><strong id="pvPowerOut">276.0 W</strong></div>
+                <div class="stat-tile"><span>18650 Bank Voltage</span><strong id="bankVoltOut">13.5 V</strong></div>
+                <div class="stat-tile"><span>Est. Annual Yield</span><strong id="annualYieldOut">453 kWh/yr</strong></div>
+                <div class="stat-tile"><span>PUIL Safety State</span><strong id="safetyOut" style="font-size:12.5px; color:var(--emerald);">COMPLIANT</strong></div>
               </div>
             </div>
 
-            <div class="sim-box">
-              <h4>Live Energy Flow Architecture</h4>
-              <canvas id="execFlowCanvas" width="460" height="235" style="width:100%; background:#060a14; border-radius:8px; border:1px solid var(--border-subtle);"></canvas>
+            <div class="twin-box">
+              <h4>Live Energy Flow &amp; Protection Schematic</h4>
+              <canvas id="solarFlowCanvas" width="480" height="255" style="width:100%; background:#04070f; border-radius:8px; border:1px solid var(--border-subtle);"></canvas>
             </div>
           </div>
         </div>
 
-        <!-- View 2: IoT Telemetry -->
-        <div id="view-iot" class="tab-view">
-          <div class="sim-layout">
-            <div class="sim-box">
-              <h4>ESP32-S3 • 8-Channel Load Switching</h4>
-              <div class="ch-grid" id="chGrid"></div>
-              <div style="margin-top:14px; display:flex; gap:10px;">
-                <button class="btn-exec-sm" onclick="setAllCh(true)">Energize All</button>
-                <button class="btn-exec-sm" onclick="setAllCh(false)">Isolate All</button>
+        <!-- Tab 2: 3-Phase Contactor Motor Control Panel -->
+        <div id="twin-panel" class="twin-pane">
+          <div class="twin-grid">
+            <div class="twin-box">
+              <h4>Industrial DOL Contactor Control (Lab Simulation)</h4>
+              <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+                Interactive simulation of a 3-Phase Direct-On-Line (DOL) magnetic contactor motor starter with Thermal Overload Relay (TOR) and pilot indicators.
+              </p>
+              <div class="panel-btns">
+                <button class="ind-btn ind-start" onclick="panelAction('START')">START (NO)</button>
+                <button class="ind-btn ind-stop" onclick="panelAction('STOP')">STOP (NC)</button>
+                <button class="ind-btn ind-trip" onclick="panelAction('TRIP')">SIMULATE TOR TRIP</button>
+                <button class="ind-btn ind-reset" onclick="panelAction('RESET')">RESET TOR</button>
+              </div>
+              <div class="stat-grid-2">
+                <div class="stat-tile"><span>Contactor K1 Coil</span><strong id="k1State" style="color:var(--text-muted);">DE-ENERGIZED</strong></div>
+                <div class="stat-tile"><span>3-Phase Line Current</span><strong id="motorAmp">0.0 A</strong></div>
+                <div class="stat-tile"><span>Thermal Overload</span><strong id="torState" style="color:var(--emerald);">NORMAL (95-96)</strong></div>
+                <div class="stat-tile"><span>Pilot Lamp</span><strong id="pilotState" style="color:var(--sky);">STANDBY (GREEN)</strong></div>
               </div>
             </div>
-            <div class="sim-box">
-              <h4>Real-Time Power Consumption Trend</h4>
-              <canvas id="execWattCanvas" width="460" height="145" style="width:100%; background:#060a14; border-radius:8px; border:1px solid var(--border-subtle); margin-bottom:12px;"></canvas>
-              <div class="kpi-grid-2">
-                <div class="kpi-tile"><span>Active Circuits</span><strong id="chCountOut">3 / 8 CH</strong></div>
-                <div class="kpi-tile"><span>Active Load Demand</span><strong id="chWattOut">36.0 W</strong></div>
+            <div class="twin-box">
+              <h4>Live Panel Mimic &amp; Pilot Indicators</h4>
+              <canvas id="panelCanvas" width="480" height="230" style="width:100%; background:#04070f; border-radius:8px; border:1px solid var(--border-subtle);"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Galtech IoT SCADA -->
+        <div id="twin-iot" class="twin-pane">
+          <div class="twin-grid">
+            <div class="twin-box">
+              <h4>ESP32-S3 • 8-Channel Relay &amp; Hazard Alarm</h4>
+              <div class="relay-8" id="chGrid"></div>
+              <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;">
+                <button class="tool-btn" onclick="setAllCh(true)">Energize All</button>
+                <button class="tool-btn" onclick="setAllCh(false)">Isolate All</button>
+                <button class="tool-btn" id="leakBtn" onclick="toggleLeakTest()" style="border-color:rgba(239,68,68,0.5); color:var(--danger);">
+                  💧 Test Water Leak Alarm
+                </button>
+              </div>
+              <p id="scadaAlert" style="font-size:12px; color:var(--emerald); margin-top:10px; font-family:var(--font-mono);">
+                [MQTT TELEMETRY] Water Sensor: DRY | All 4x DC Rails Nominal
+              </p>
+            </div>
+            <div class="twin-box">
+              <h4>Real-Time Wattage Consumption Telemetry</h4>
+              <canvas id="wattCanvas" width="480" height="145" style="width:100%; background:#04070f; border-radius:8px; border:1px solid var(--border-subtle); margin-bottom:12px;"></canvas>
+              <div class="stat-grid-2">
+                <div class="stat-tile"><span>Active Circuits</span><strong id="chCountOut">3 / 8 CH</strong></div>
+                <div class="stat-tile"><span>Live Load Demand</span><strong id="chWattOut">36.0 W</strong></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- View 3: Converter -->
-        <div id="view-conv" class="tab-view">
-          <div class="sim-layout">
-            <div class="sim-box">
+        <!-- Tab 4: High-Gain DC-DC Converter -->
+        <div id="twin-conv" class="twin-pane">
+          <div class="twin-grid">
+            <div class="twin-box">
               <h4>Dual Coupled Inductors Boost Topology</h4>
-              <div class="slider-group">
+              <div class="ctrl-group">
                 <label><span>Switching Duty Cycle (D)</span><strong id="dutyLabel">60%</strong></label>
                 <input type="range" id="dutyInput" min="20" max="80" value="60" oninput="renderWave()" />
               </div>
-              <p style="font-size:13px; color:var(--text-muted);">DC Bus Input: <strong>12.0 V</strong> | Regulated Output Estimate: <strong id="voutLabel" style="color:var(--gold);">75.0 V DC</strong></p>
+              <p style="font-size:13px; color:var(--text-muted);">
+                PV DC Input: <strong>12.0 V</strong> | Regulated HV DC Bus Output: <strong id="voutLabel" style="color:var(--gold);">75.0 V DC</strong>
+              </p>
             </div>
-            <div class="sim-box">
+            <div class="twin-box">
               <h4>PWM Gate Drive &amp; Output Bus Waveform</h4>
-              <canvas id="execWaveCanvas" width="460" height="155" style="width:100%; background:#060a14; border-radius:8px; border:1px solid var(--border-subtle);"></canvas>
+              <canvas id="waveCanvas" width="480" height="165" style="width:100%; background:#04070f; border-radius:8px; border:1px solid var(--border-subtle);"></canvas>
             </div>
           </div>
         </div>
@@ -633,35 +737,35 @@
   <!-- Portfolio Case Studies -->
   <section id="portfolio">
     <div class="container">
-      <div class="sec-header">
-        <div class="sec-kicker" data-i18n="sec3Kick">03 // VERIFIED ENGINEERING TRACK RECORD</div>
-        <h2 data-i18n="sec3Title">Selected Projects &amp; Technical Case Studies</h2>
-        <p data-i18n="sec3Desc">Click <strong>"Executive Case Brief"</strong> on any engagement to review the business challenge, engineered architecture, and measurable outcomes.</p>
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="sec3K">03 // VERIFIED ENGINEERING TRACK RECORD</div>
+        <h2 data-i18n="sec3T">Selected Projects &amp; Executive Case Studies</h2>
+        <p data-i18n="sec3D">Click <strong>"Executive Case Brief"</strong> on any engagement to inspect the engineering challenge, system architecture, and verified outcomes.</p>
       </div>
 
-      <div class="filter-strip">
-        <button class="flt-btn active" onclick="filterCases('all', this)">All Engagements (5)</button>
-        <button class="flt-btn" onclick="filterCases('solar', this)">Solar PV &amp; Electrical</button>
-        <button class="flt-btn" onclick="filterCases('iot', this)">Enterprise IoT</button>
-        <button class="flt-btn" onclick="filterCases('power', this)">Power &amp; Protection</button>
+      <div class="filter-row">
+        <button class="flt-chip active" onclick="filterCases('all', this)">All Engagements (5)</button>
+        <button class="flt-chip" onclick="filterCases('solar', this)">Solar PV &amp; Electrical</button>
+        <button class="flt-chip" onclick="filterCases('iot', this)">Enterprise IoT</button>
+        <button class="flt-chip" onclick="filterCases('power', this)">Power &amp; Protection</button>
       </div>
 
       <div class="cases-grid" id="casesGrid"></div>
     </div>
   </section>
 
-  <!-- Executive Contact / CTA -->
+  <!-- Executive CTA -->
   <section id="connect">
     <div class="container">
-      <div class="exec-cta-box">
+      <div class="exec-banner">
         <div>
-          <div class="sec-kicker">04 // EXECUTIVE INQUIRIES &amp; PARTNERSHIPS</div>
-          <h2 style="font-family:var(--font-serif); font-size:28px; margin-bottom:10px;" data-i18n="ctaTitle">Ready to Contribute to High-Impact Engineering Teams</h2>
+          <div class="sec-kicker">04 // EXECUTIVE INQUIRIES &amp; INTERVIEW READY</div>
+          <h2 style="font-family:var(--font-serif); font-size:28px; margin-bottom:10px;" data-i18n="ctaTitle">Ready to Deliver Immediate Value to Your Engineering Team</h2>
           <p style="font-size:14.5px; color:var(--text-muted);" data-i18n="ctaSub">Available for electrical infrastructure projects, solar PV deployment initiatives, industrial IoT integration, and international engineering roles.</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
           <a href="https://www.linkedin.com/search/results/all/?keywords=Galang%20Lindu%20Aji" target="_blank" rel="noopener" class="btn-gold" style="justify-content:center;">Connect on LinkedIn</a>
-          <a href="https://github.com/galanglaptop25-cmyk" target="_blank" rel="noopener" class="btn-ghost" style="justify-content:center;">Review GitHub Repositories</a>
+          <a href="https://github.com/galanglaptop25-cmyk" target="_blank" rel="noopener" class="btn-outline-gold" style="justify-content:center;">Inspect GitHub Source Code</a>
         </div>
       </div>
     </div>
@@ -669,28 +773,122 @@
 
   <footer>
     <div class="container">
-      <p>© 2026 <strong>Galang Lindu Aji</strong> — D4 Electrical Engineering, Universitas Negeri Yogyakarta (UNY). Engineered from scratch with zero external dependencies.</p>
+      <p>© 2026 <strong>Galang Lindu Aji</strong> — D4 Electrical Engineering, Universitas Negeri Yogyakarta (UNY). Custom-Engineered Zero-Dependency Portfolio.</p>
     </div>
   </footer>
 
-  <!-- Modal -->
-  <div id="execModal" class="modal-overlay" onclick="if(event.target===this) closeExecModal()">
-    <div class="modal-card">
-      <div class="modal-top">
-        <h3 id="execModalTitle" style="font-family:var(--font-serif); font-size:20px; color:var(--gold);">Executive Case Brief</h3>
-        <button onclick="closeExecModal()" style="color:var(--text-muted); font-size:20px; padding:4px 8px;">✕</button>
+  <!-- Case Brief Modal -->
+  <div id="briefModal" class="modal-bg" onclick="if(event.target===this) closeBrief()">
+    <div class="modal-panel">
+      <div class="modal-hd">
+        <h3 id="briefTitle" style="font-family:var(--font-serif); font-size:20px; color:var(--gold);">Executive Case Brief</h3>
+        <button onclick="closeBrief()" style="color:var(--text-muted); font-size:20px; padding:4px 8px;">✕</button>
       </div>
-      <div id="execModalBody"></div>
+      <div id="briefBody"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Interview & CLI Console Modal -->
+  <div id="consoleModal" class="modal-bg" onclick="if(event.target===this) closeConsole()">
+    <div class="modal-panel" style="max-width:680px;">
+      <div class="modal-hd">
+        <h3 style="font-family:var(--font-mono); font-size:14.5px; color:var(--gold);">galang@uny-executive:~$ interactive-interview-shell</h3>
+        <button onclick="closeConsole()" style="color:var(--text-muted); font-size:20px; padding:4px 8px;">✕</button>
+      </div>
+      <div class="quick-prompts">
+        <button class="qp-btn" onclick="runCmd('hire')">Why Hire Galang?</button>
+        <button class="qp-btn" onclick="runCmd('solar')">Solar PV Vision</button>
+        <button class="qp-btn" onclick="runCmd('puil')">Electrical &amp; PUIL</button>
+        <button class="qp-btn" onclick="runCmd('arch')">How This Site Was Built</button>
+        <button class="qp-btn" onclick="runCmd('clear')">Clear</button>
+      </div>
+      <div class="console-box">
+        <div id="consoleLog" class="console-log">
+          <div>Welcome to <strong>Galang Lindu Aji’s Interactive Executive Console</strong>.</div>
+          <div style="color:#94a3b8; margin-top:4px;">Click any quick prompt above or type <code>help</code> to query technical credentials, project architecture, or system commands.</div>
+        </div>
+        <div class="console-input-line">
+          <span style="color:#d4af37; font-weight:700;">interviewer@session:~$</span>
+          <input id="consoleInput" class="console-input" type="text" placeholder="Type 'hire', 'solar', 'puil', 'arch', or 'help'..." autocomplete="off" />
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
+    // 1. Scroll Progress
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('scrollBar').style.width = pct + '%';
+    });
+
+    // 2. Spotlight Hover Tracking
+    document.addEventListener('mousemove', e => {
+      document.querySelectorAll('.lux-card').forEach(card => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // 3. 3D Tilt on Portrait Card
+    const tiltStage = document.getElementById('tiltStage');
+    const portraitCard = document.getElementById('portraitCard');
+    tiltStage.addEventListener('mousemove', e => {
+      const r = tiltStage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      portraitCard.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+    });
+    tiltStage.addEventListener('mouseleave', () => {
+      portraitCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    // 4. Subtle Interactive Engineering Grid Canvas
+    const gCanvas = document.getElementById('gridCanvas');
+    const gCtx = gCanvas.getContext('2d');
+    let mouse = { x: -500, y: -500 };
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    function resizeGrid() { gCanvas.width = window.innerWidth; gCanvas.height = 600; }
+    window.addEventListener('resize', resizeGrid);
+    resizeGrid();
+
+    const nodes = Array.from({ length: 28 }, (_, i) => ({
+      x: (i * 97) % 1300, y: (i * 61) % 580,
+      vx: (i % 2 === 0 ? 0.35 : -0.35), vy: (i % 3 === 0 ? 0.25 : -0.25)
+    }));
+    function drawGridBg() {
+      gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+      nodes.forEach((n, i) => {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > gCanvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > gCanvas.height) n.vy *= -1;
+
+        gCtx.fillStyle = 'rgba(212, 175, 55, 0.55)';
+        gCtx.beginPath(); gCtx.arc(n.x, n.y, 2, 0, Math.PI * 2); gCtx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dist = Math.hypot(n.x - m.x, n.y - m.y);
+          if (dist < 145) {
+            gCtx.strokeStyle = `rgba(212, 175, 55, ${(1 - dist / 145) * 0.16})`;
+            gCtx.lineWidth = 1;
+            gCtx.beginPath(); gCtx.moveTo(n.x, n.y); gCtx.lineTo(m.x, m.y); gCtx.stroke();
+          }
+        }
+      });
+      requestAnimationFrame(drawGridBg);
+    }
+    drawGridBg();
+
+    // 5. Case Studies Data
     const caseStudies = [
       {
         cat: 'solar',
         domain: 'Solar PV & Electrical Protection',
         title: 'Off-Grid Solar PV Microgrid & Multi-Phase Protection Architecture',
-        summary: 'Engineered a standalone solar power distribution setup integrating 3 photovoltaic panels, 3-phase & 1-phase MCB protection, 3 Solar Charge Controllers, and 3x 12V 18650 Lithium battery banks.',
+        summary: 'Engineered a standalone solar power distribution architecture integrating 3 photovoltaic panels, 3-phase & 1-phase MCB protection, 3 Solar Charge Controllers, and 3x 12V 18650 Lithium battery packs.',
         outcome: 'Outcome: Uninterrupted DC power delivery with full PUIL maintenance isolation.',
         challenge: 'Ensuring overcurrent safety, modular battery charging balance, and safe circuit isolation during maintenance on multi-panel off-grid installations.',
         architecture: 'Designed a segmented power bus featuring a 3-Phase MCB on the PV array input, three dedicated SCC units managing 18650 Lithium packs, and a 1-Phase protected DC step-down distribution stage.',
@@ -760,89 +958,88 @@
       const grid = document.getElementById('casesGrid');
       const items = filter === 'all' ? caseStudies : caseStudies.filter(c => c.cat === filter);
       grid.innerHTML = items.map(c => `
-        <div class="case-card">
+        <div class="case-card lux-card">
           <div>
-            <div class="case-domain">${c.domain}</div>
+            <div class="case-tag">${c.domain}</div>
             <h3>${c.title}</h3>
             <p>${c.summary}</p>
-            <div class="roi-box">${c.outcome}</div>
+            <div class="outcome-bar">${c.outcome}</div>
           </div>
-          <div class="case-foot">
+          <div class="case-bottom">
             <span style="font-size:11px; color:var(--text-muted); letter-spacing:0.6px;">VERIFIED ARCHITECTURE</span>
-            <button class="btn-exec-sm" onclick="openCaseBrief(${caseStudies.indexOf(c)})">Executive Case Brief</button>
+            <button class="tool-btn" onclick="openCaseBrief(${caseStudies.indexOf(c)})">Executive Case Brief</button>
           </div>
         </div>
       `).join('');
     }
 
     function filterCases(cat, btn) {
-      document.querySelectorAll('.flt-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.flt-chip').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderCases(cat);
     }
 
     function openCaseBrief(idx) {
       const c = caseStudies[idx];
-      document.getElementById('execModalTitle').textContent = c.title;
-      document.getElementById('execModalBody').innerHTML = `
-        <div class="brief-sec"><strong>Business &amp; Technical Challenge</strong><span>${c.challenge}</span></div>
-        <div class="brief-sec"><strong>Engineered System Architecture</strong><span>${c.architecture}</span></div>
-        <div class="brief-sec" style="border-color:var(--border);">
+      document.getElementById('briefTitle').textContent = c.title;
+      document.getElementById('briefBody').innerHTML = `
+        <div class="brief-block"><strong>Business &amp; Technical Challenge</strong><span>${c.challenge}</span></div>
+        <div class="brief-block"><strong>Engineered System Architecture</strong><span>${c.architecture}</span></div>
+        <div class="brief-block" style="border-color:var(--border);">
           <strong>Key Deliverables &amp; Impact</strong>
           <span>${c.outcome}</span>
-          <ul class="brief-list">${c.deliverables.map(d => `<li>${d}</li>`).join('')}</ul>
+          <ul class="brief-ul">${c.deliverables.map(d => `<li>${d}</li>`).join('')}</ul>
         </div>
       `;
-      document.getElementById('execModal').classList.add('open');
+      document.getElementById('briefModal').classList.add('open');
     }
+    function closeBrief() { document.getElementById('briefModal').classList.remove('open'); }
 
-    function openExecBrief() {
-      document.getElementById('execModalTitle').textContent = 'Executive Profile Summary — Galang Lindu Aji';
-      document.getElementById('execModalBody').innerHTML = `
-        <div class="brief-sec">
-          <strong>Academic &amp; Technical Standing</strong>
-          <span>D4 Electrical Engineering (Applied Bachelor), Universitas Negeri Yogyakarta (UNY). Specialized in PUIL/IEC electrical installations, Solar PV energy systems, and industrial IoT telemetry.</span>
-        </div>
-        <div class="brief-sec">
-          <strong>Core Value Proposition</strong>
-          <span>Capable of executing physical electrical control panels, sizing protective switchgear, designing solar-battery architectures, and developing custom real-time web monitoring interfaces without third-party templates.</span>
-        </div>
-      `;
-      document.getElementById('execModal').classList.add('open');
-    }
-
-    function closeExecModal() { document.getElementById('execModal').classList.remove('open'); }
-
-    // Simulator 1: Solar PV & Flow Canvas
+    // 6. Twin 1: Solar PV Microgrid & Fault Injection
     let breakers = { bkr3: true, bkr1: true };
-    let pulsePos = 0;
+    let faultTripped = false;
+    let flowTick = 0;
+
+    function syncBreakerUI() {
+      const b3 = document.getElementById('bkr3');
+      const b1 = document.getElementById('bkr1');
+      b3.className = breakers.bkr3 ? 'sw-card ok' : 'sw-card trip';
+      b3.innerHTML = `3-Phase PV Breaker<br><span style="color:${breakers.bkr3 ? 'var(--emerald)' : 'var(--danger)'}">${breakers.bkr3 ? 'CLOSED (ONLINE)' : 'OPEN / TRIPPED'}</span>`;
+      b1.className = breakers.bkr1 ? 'sw-card ok' : 'sw-card trip';
+      b1.innerHTML = `1-Phase Load Breaker<br><span style="color:${breakers.bkr1 ? 'var(--emerald)' : 'var(--danger)'}">${breakers.bkr1 ? 'CLOSED (ONLINE)' : 'OPEN / TRIPPED'}</span>`;
+    }
 
     function toggleBreaker(id) {
+      faultTripped = false;
       breakers[id] = !breakers[id];
-      const el = document.getElementById(id);
-      const name = id === 'bkr3' ? '3-Phase PV Breaker' : '1-Phase Load Breaker';
-      if (breakers[id]) {
-        el.className = 'breaker-btn closed';
-        el.innerHTML = `${name}<br><span style="color:var(--emerald)">CLOSED (ONLINE)</span>`;
-      } else {
-        el.className = 'breaker-btn tripped';
-        el.innerHTML = `${name}<br><span style="color:var(--danger)">OPEN (ISOLATED)</span>`;
-      }
-      calcSolar();
+      syncBreakerUI();
+      updateSolarTwin();
     }
 
-    function calcSolar() {
+    function injectSolarFault() {
+      faultTripped = true;
+      breakers.bkr3 = false;
+      breakers.bkr1 = false;
+      syncBreakerUI();
+      updateSolarTwin();
+    }
+
+    function updateSolarTwin() {
       const irr = parseInt(document.getElementById('irrInput').value, 10);
       document.getElementById('irrLabel').textContent = irr + ' W/m²';
       const pwr = breakers.bkr3 ? (irr * 0.3).toFixed(1) : '0.0';
       const vlt = breakers.bkr3 ? (12.2 + (irr / 1000) * 1.6).toFixed(1) : '12.1';
-      const yld = breakers.bkr3 ? ((pwr * 4.5) / 1000).toFixed(2) : '0.00';
+      const ann = breakers.bkr3 ? Math.round((pwr * 4.5 * 365) / 1000) : 0;
+
       document.getElementById('pvPowerOut').textContent = pwr + ' W';
       document.getElementById('bankVoltOut').textContent = vlt + ' V';
-      document.getElementById('dailyYieldOut').textContent = yld + ' kWh';
+      document.getElementById('annualYieldOut').textContent = ann + ' kWh/yr';
 
       const sOut = document.getElementById('safetyOut');
-      if (!breakers.bkr3 && !breakers.bkr1) {
+      if (faultTripped) {
+        sOut.textContent = 'OVERCURRENT TRIP!';
+        sOut.style.color = 'var(--danger)';
+      } else if (!breakers.bkr3 && !breakers.bkr1) {
         sOut.textContent = 'LOCKOUT ISOLATED';
         sOut.style.color = 'var(--gold)';
       } else if (!breakers.bkr3) {
@@ -854,79 +1051,162 @@
       }
     }
 
-    function drawExecFlow() {
-      const c = document.getElementById('execFlowCanvas');
+    function drawSolarFlow() {
+      const c = document.getElementById('solarFlowCanvas');
       if (c) {
         const ctx = c.getContext('2d');
         ctx.clearRect(0, 0, c.width, c.height);
 
         const blocks = [
-          { x: 24, y: 28, w: 98, h: 48, t: '3x SOLAR PV', s: 'Clean Generation', col: '#d4af37' },
-          { x: 180, y: 28, w: 100, h: 48, t: '3-PHASE MCB', s: breakers.bkr3 ? 'CLOSED' : 'ISOLATED', col: breakers.bkr3 ? '#10b981' : '#ef4444' },
-          { x: 336, y: 28, w: 100, h: 48, t: '3x MPPT SCC', s: 'Charge Reg.', col: '#38bdf8' },
-          { x: 336, y: 152, w: 100, h: 52, t: '18650 BANK', s: '3x 12V Storage', col: '#d4af37' },
-          { x: 180, y: 152, w: 100, h: 52, t: '1-PHASE MCB', s: breakers.bkr1 ? 'CLOSED' : 'ISOLATED', col: breakers.bkr1 ? '#10b981' : '#ef4444' },
-          { x: 24, y: 152, w: 98, h: 52, t: 'ESP32 SCADA', s: breakers.bkr1 ? 'ENERGIZED' : 'OFFLINE', col: breakers.bkr1 ? '#38bdf8' : '#64748b' }
+          { x: 24, y: 32, w: 104, h: 52, t: '3x SOLAR PV', s: 'Clean Generation', col: '#d4af37' },
+          { x: 188, y: 32, w: 104, h: 52, t: '3-PHASE MCB', s: breakers.bkr3 ? 'CLOSED' : 'TRIPPED', col: breakers.bkr3 ? '#10b981' : '#ef4444' },
+          { x: 352, y: 32, w: 104, h: 52, t: '3x MPPT SCC', s: 'Charge Reg.', col: '#38bdf8' },
+          { x: 352, y: 168, w: 104, h: 54, t: '18650 BANK', s: '3x 12V Storage', col: '#d4af37' },
+          { x: 188, y: 168, w: 104, h: 54, t: '1-PHASE MCB', s: breakers.bkr1 ? 'CLOSED' : 'TRIPPED', col: breakers.bkr1 ? '#10b981' : '#ef4444' },
+          { x: 24, y: 168, w: 104, h: 54, t: 'ESP32 SCADA', s: breakers.bkr1 ? 'ENERGIZED' : 'ISOLATED', col: breakers.bkr1 ? '#38bdf8' : '#64748b' }
         ];
 
         ctx.lineWidth = 2.5;
         ctx.strokeStyle = breakers.bkr3 ? '#d4af37' : '#334155';
         ctx.beginPath();
-        ctx.moveTo(122, 52); ctx.lineTo(180, 52);
-        ctx.moveTo(280, 52); ctx.lineTo(336, 52);
-        ctx.moveTo(386, 76); ctx.lineTo(386, 152);
+        ctx.moveTo(128, 58); ctx.lineTo(188, 58);
+        ctx.moveTo(292, 58); ctx.lineTo(352, 58);
+        ctx.moveTo(404, 84); ctx.lineTo(404, 168);
         ctx.stroke();
 
         ctx.strokeStyle = breakers.bkr1 ? '#10b981' : '#334155';
         ctx.beginPath();
-        ctx.moveTo(336, 178); ctx.lineTo(280, 178);
-        ctx.moveTo(180, 178); ctx.lineTo(122, 178);
+        ctx.moveTo(352, 195); ctx.lineTo(292, 195);
+        ctx.moveTo(188, 195); ctx.lineTo(128, 195);
         ctx.stroke();
 
-        pulsePos = (pulsePos + 1.4) % 24;
+        flowTick = (flowTick + 1.4) % 24;
         if (breakers.bkr3) {
-          ctx.fillStyle = '#f3e5ab';
-          for (let x = 125 + pulsePos; x < 332; x += 24) {
-            ctx.beginPath(); ctx.arc(x, 52, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f5d76e';
+          for (let x = 132 + flowTick; x < 348; x += 24) {
+            ctx.beginPath(); ctx.arc(x, 58, 3, 0, Math.PI * 2); ctx.fill();
           }
-          for (let y = 80 + (pulsePos % 18); y < 148; y += 18) {
-            ctx.beginPath(); ctx.arc(386, y, 3, 0, Math.PI * 2); ctx.fill();
+          for (let y = 88 + (flowTick % 18); y < 164; y += 18) {
+            ctx.beginPath(); ctx.arc(404, y, 3, 0, Math.PI * 2); ctx.fill();
           }
         }
         if (breakers.bkr1) {
           ctx.fillStyle = '#10b981';
-          for (let x = 330 - pulsePos; x > 126; x -= 24) {
-            ctx.beginPath(); ctx.arc(x, 178, 3, 0, Math.PI * 2); ctx.fill();
+          for (let x = 346 - flowTick; x > 132; x -= 24) {
+            ctx.beginPath(); ctx.arc(x, 195, 3, 0, Math.PI * 2); ctx.fill();
           }
         }
 
         blocks.forEach(b => {
-          ctx.fillStyle = '#0c1220';
+          ctx.fillStyle = '#0b111e';
           ctx.strokeStyle = b.col;
-          ctx.lineWidth = 1.5;
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.roundRect(b.x, b.y, b.w, b.h, 7);
+          ctx.roundRect(b.x, b.y, b.w, b.h, 8);
           ctx.fill(); ctx.stroke();
 
           ctx.fillStyle = '#f8fafc';
-          ctx.font = 'bold 10px Segoe UI, sans-serif';
-          ctx.fillText(b.t, b.x + 8, b.y + 20);
+          ctx.font = 'bold 10.5px Segoe UI, sans-serif';
+          ctx.fillText(b.t, b.x + 9, b.y + 21);
           ctx.fillStyle = b.col;
           ctx.font = '10px Consolas, monospace';
-          ctx.fillText(b.s, b.x + 8, b.y + 36);
+          ctx.fillText(b.s, b.x + 9, b.y + 38);
         });
       }
-      requestAnimationFrame(drawExecFlow);
+      requestAnimationFrame(drawSolarFlow);
     }
 
-    // Simulator 2: Enterprise IoT Telemetry
+    // 7. Twin 2: 3-Phase Contactor Control Panel (DOL)
+    let motorRunning = false;
+    let torTripped = false;
+    let rotorAngle = 0;
+
+    function panelAction(act) {
+      if (act === 'START' && !torTripped) motorRunning = true;
+      else if (act === 'STOP') motorRunning = false;
+      else if (act === 'TRIP') { torTripped = true; motorRunning = false; }
+      else if (act === 'RESET') { torTripped = false; }
+
+      const k1 = document.getElementById('k1State');
+      const amp = document.getElementById('motorAmp');
+      const tor = document.getElementById('torState');
+      const plt = document.getElementById('pilotState');
+
+      if (torTripped) {
+        k1.textContent = 'LOCKED OUT'; k1.style.color = 'var(--danger)';
+        amp.textContent = '0.0 A';
+        tor.textContent = 'TRIPPED (97-98)'; tor.style.color = 'var(--danger)';
+        plt.textContent = 'FAULT (AMBER)'; plt.style.color = 'var(--gold)';
+      } else if (motorRunning) {
+        k1.textContent = 'ENERGIZED (K1)'; k1.style.color = 'var(--emerald)';
+        amp.textContent = '4.8 A / Phase';
+        tor.textContent = 'NORMAL (95-96)'; tor.style.color = 'var(--emerald)';
+        plt.textContent = 'RUNNING (RED)'; plt.style.color = 'var(--danger)';
+      } else {
+        k1.textContent = 'DE-ENERGIZED'; k1.style.color = 'var(--text-muted)';
+        amp.textContent = '0.0 A';
+        tor.textContent = 'NORMAL (95-96)'; tor.style.color = 'var(--emerald)';
+        plt.textContent = 'STANDBY (GREEN)'; plt.style.color = 'var(--sky)';
+      }
+    }
+
+    function drawPanelMimic() {
+      const c = document.getElementById('panelCanvas');
+      if (c) {
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        // Pilot lamps
+        const lamps = [
+          { x: 75, y: 55, label: 'RUN (R)', on: motorRunning, col: '#ef4444' },
+          { x: 175, y: 55, label: 'STOP (G)', on: !motorRunning && !torTripped, col: '#10b981' },
+          { x: 275, y: 55, label: 'TRIP (Y)', on: torTripped, col: '#f59e0b' }
+        ];
+        lamps.forEach(l => {
+          ctx.beginPath(); ctx.arc(l.x, l.y, 16, 0, Math.PI * 2);
+          ctx.fillStyle = l.on ? l.col : '#1e293b';
+          ctx.fill();
+          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '10px Consolas, monospace';
+          ctx.fillText(l.label, l.x - 22, l.y + 32);
+        });
+
+        // 3-Phase Motor Rotor Animation
+        const mx = 395, my = 115;
+        ctx.strokeStyle = motorRunning ? '#10b981' : '#475569';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(mx, my, 46, 0, Math.PI * 2); ctx.stroke();
+
+        if (motorRunning) rotorAngle += 0.12;
+        ctx.save();
+        ctx.translate(mx, my);
+        ctx.rotate(rotorAngle);
+        ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(-34, 0); ctx.lineTo(34, 0); ctx.moveTo(0, -34); ctx.lineTo(0, 34); ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px Consolas, monospace';
+        ctx.fillText('3~ MOTOR', mx - 28, my + 66);
+
+        // Contactor status box
+        ctx.strokeStyle = motorRunning ? '#10b981' : '#334155';
+        ctx.strokeRect(45, 118, 255, 68);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px Consolas, monospace';
+        ctx.fillText('CONTACTOR K1 (A1-A2): ' + (motorRunning ? '220V AC ACTIVE' : '0V'), 58, 144);
+        ctx.fillText('AUX HOLD (13-14): ' + (motorRunning ? 'LATCHED' : 'OPEN'), 58, 166);
+      }
+      requestAnimationFrame(drawPanelMimic);
+    }
+
+    // 8. Twin 3: Galtech IoT SCADA
     const channels = [true, true, true, false, false, false, false, false];
     const wattLog = Array(24).fill(36);
+    let waterLeak = false;
 
     function renderChannels() {
       const grid = document.getElementById('chGrid');
       grid.innerHTML = channels.map((on, i) => `
-        <button class="ch-btn ${on ? 'on' : ''}" onclick="toggleCh(${i})">
+        <button class="r-btn ${on ? 'on' : ''}" onclick="toggleCh(${i})">
           CH-0${i + 1}<br>${on ? 'ON' : 'OFF'}
         </button>
       `).join('');
@@ -937,6 +1217,18 @@
     function toggleCh(i) { channels[i] = !channels[i]; renderChannels(); }
     function setAllCh(val) { channels.fill(val); renderChannels(); }
 
+    function toggleLeakTest() {
+      waterLeak = !waterLeak;
+      const alertEl = document.getElementById('scadaAlert');
+      if (waterLeak) {
+        alertEl.textContent = '[ALARM] WATER LEAK DETECTED! BUZZER ACTIVE & RELAY CUTOFF!';
+        alertEl.style.color = 'var(--danger)';
+      } else {
+        alertEl.textContent = '[MQTT TELEMETRY] Water Sensor: DRY | All 4x DC Rails Nominal';
+        alertEl.style.color = 'var(--emerald)';
+      }
+    }
+
     setInterval(() => {
       const active = channels.filter(Boolean).length;
       const delta = active > 0 ? (Math.random() * 1.2 - 0.6) : 0;
@@ -946,7 +1238,7 @@
     }, 950);
 
     function renderWattTrend() {
-      const c = document.getElementById('execWattCanvas');
+      const c = document.getElementById('wattCanvas');
       if (!c) return;
       const ctx = c.getContext('2d');
       ctx.clearRect(0, 0, c.width, c.height);
@@ -965,14 +1257,14 @@
       ctx.stroke();
     }
 
-    // Simulator 3: Wave
+    // 9. Twin 4: Oscilloscope
     function renderWave() {
       const d = parseInt(document.getElementById('dutyInput').value, 10);
       document.getElementById('dutyLabel').textContent = d + '%';
       const gain = (1 + d / 100) / Math.pow(1 - d / 100, 2);
       document.getElementById('voutLabel').textContent = (12 * gain).toFixed(1) + ' V DC';
 
-      const c = document.getElementById('execWaveCanvas');
+      const c = document.getElementById('waveCanvas');
       const ctx = c.getContext('2d');
       ctx.clearRect(0, 0, c.width, c.height);
 
@@ -985,105 +1277,150 @@
       const period = 92;
       const high = (d / 100) * period;
       for (let x = 0; x < c.width; x += period) {
-        ctx.moveTo(x, 122); ctx.lineTo(x, 48);
-        ctx.lineTo(x + high, 48); ctx.lineTo(x + high, 122);
-        ctx.lineTo(x + period, 122);
+        ctx.moveTo(x, 128); ctx.lineTo(x, 50);
+        ctx.lineTo(x + high, 50); ctx.lineTo(x + high, 128);
+        ctx.lineTo(x + period, 128);
       }
       ctx.stroke();
 
-      const outY = Math.max(16, 124 - d * 1.2);
+      const outY = Math.max(16, 130 - d * 1.25);
       ctx.strokeStyle = '#d4af37'; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.moveTo(0, outY); ctx.lineTo(c.width, outY); ctx.stroke();
       ctx.setLineDash([]);
     }
 
-    function switchExecTab(name, btn) {
-      document.querySelectorAll('.exec-tab').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+    function openTwinTab(name, btn) {
+      document.querySelectorAll('.twin-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.twin-pane').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById('view-' + name).classList.add('active');
+      document.getElementById('twin-' + name).classList.add('active');
       if (name === 'conv') renderWave();
       if (name === 'iot') renderWattTrend();
     }
 
-    function toggleTheme() { document.body.classList.toggle('executive-light'); }
+    // 10. Interactive Interview & CLI Console
+    function openConsole() {
+      document.getElementById('consoleModal').classList.add('open');
+      setTimeout(() => document.getElementById('consoleInput').focus(), 60);
+    }
+    function closeConsole() { document.getElementById('consoleModal').classList.remove('open'); }
 
-    // Bilingual EN / ID
-    let lang = 'en';
-    const copy = {
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault(); openConsole();
+      } else if (e.key === 'Escape') {
+        closeConsole(); closeBrief();
+      }
+    });
+
+    const responses = {
+      help: 'Available commands: <span style="color:#d4af37">hire</span>, <span style="color:#d4af37">solar</span>, <span style="color:#d4af37">puil</span>, <span style="color:#d4af37">iot</span>, <span style="color:#d4af37">arch</span>, <span style="color:#d4af37">theme</span>, <span style="color:#d4af37">clear</span>.',
+      hire: '<strong>Why Hire Galang Lindu Aji:</strong> As a D4 Electrical Engineering student at Universitas Negeri Yogyakarta (UNY), Galang bridges physical industrial electrical execution (contactor control panels, PUIL protection, Solar PV) with full-stack IoT firmware and custom web telemetry—delivering end-to-end systems independently.',
+      solar: '<strong>Solar PV (PLTS) Vision:</strong> Focused on Off-Grid & Hybrid photovoltaic microgrids, MPPT charge controllers, custom 12V 18650 Lithium battery packs, and high-gain DC-DC converters verified via PSIM.',
+      puil: '<strong>Electrical & PUIL Expertise:</strong> Experienced in wiring DOL & Star-Delta contactor control panels, 1-Phase/3-Phase MCB selective coordination, SLD interpretation, and grounding safety audits.',
+      iot: '<strong>Galtech IoT Architecture:</strong> ESP32-S3 controller managing 8-channel relays, 4x 0–25V DC voltage sensors, water leak alarms, EMQX Cloud MQTT, and bilingual Web Speech voice control.',
+      arch: '<strong>Portfolio Engineering:</strong> Built 100% from scratch using native HTML5, CSS3, and Vanilla JavaScript with zero external libraries—featuring 4 real-time HTML5 Canvas simulations, 3D perspective tilt, and Schema.org SEO.',
+      theme: () => { toggleTheme(); return 'Theme switched between Obsidian Gold and Ivory Executive.'; }
+    };
+
+    function runCmd(raw) {
+      const log = document.getElementById('consoleLog');
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      log.innerHTML += `<div style="margin-top:6px;"><span style="color:#d4af37;">interviewer@session:~$</span> ${raw}</div>`;
+      if (cmd === 'clear') {
+        log.innerHTML = '';
+      } else if (responses[cmd]) {
+        const reply = typeof responses[cmd] === 'function' ? responses[cmd]() : responses[cmd];
+        log.innerHTML += `<div style="color:#cbd5e1; margin-top:3px;">${reply}</div>`;
+      } else {
+        log.innerHTML += `<div style="color:#ef4444; margin-top:3px;">Unknown command '${raw}'. Type 'help' or click a quick prompt above.</div>`;
+      }
+      log.scrollTop = log.scrollHeight;
+    }
+
+    document.getElementById('consoleInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        runCmd(e.target.value);
+        e.target.value = '';
+      }
+    });
+
+    // 11. Theme & Bilingual EN/ID Toggle
+    function toggleTheme() { document.body.classList.toggle('ivory-mode'); }
+
+    let curLang = 'en';
+    const i18nMap = {
       en: {
-        topAvail: 'AVAILABLE FOR GLOBAL ENGINEERING ROLES, CLEAN-TECH INTERNSHIPS & TECHNICAL COLLABORATION',
-        navTag: 'Electrical • Solar PV • IoT',
-        navComp: 'Core Pillars', navSim: 'Executive Lab', navPort: 'Case Studies', navConn: 'Connect',
-        btnBrief: 'Executive Brief',
-        heroEyebrow: 'Universitas Negeri Yogyakarta • D4 Electrical Engineering',
-        heroSub: '<span>Electrical Infrastructure Specialist</span> &amp; Clean-Tech Solar / IoT Engineer',
-        heroDesc: 'Delivering high-reliability <strong>Electrical Installations &amp; Protection Systems</strong> compliant with <strong>PUIL / IEC</strong> standards, while spearheading forward-looking solutions in <strong>Solar Photovoltaic (PLTS) Microgrids</strong> and <strong>Enterprise IoT Telemetry (ESP32-S3)</strong> for sustainable industrial operations.',
-        ctaCases: 'Explore Engineering Case Studies', ctaSim: 'Launch Solar &amp; IoT Simulation', ctaPdf: 'Download Executive Dossier',
-        kpi1: 'Safety &amp; Protection Compliance', kpi2: 'Strategic Clean-Energy Focus', kpi3: 'Field Wiring to Cloud SCADA',
-        capSub: 'D4 Electrical Engineering — UNY',
-        sec1Kick: '01 // STRATEGIC CAPABILITIES',
-        sec1Title: 'Core Engineering Pillars &amp; Clean-Energy Vision',
-        sec1Desc: 'Combining disciplined field execution in industrial power distribution with next-generation renewable energy systems and real-time digital monitoring.',
-        p1Title: 'Electrical Installation &amp; Protection',
-        p1Desc: 'Precision execution of low-voltage distribution boards, industrial motor control panels, and fault-resilient protection schemes.',
-        p2Title: 'Solar PV (PLTS) &amp; Energy Storage',
-        p2Desc: 'Committed to accelerating the clean-energy transition through resilient off-grid and hybrid photovoltaic power architectures.',
-        p3Title: 'Industrial IoT &amp; Web Telemetry',
-        p3Desc: 'Bridging physical electrical assets with cloud analytics, remote actuation, and executive real-time dashboards.',
-        sec2Kick: '02 // INTERACTIVE ENGINEERING SANDBOX',
-        sec2Title: 'Live Solar Yield, Protection &amp; IoT Simulator',
-        sec2Desc: 'Demonstrating real-time system logic, breaker isolation protocols, and enterprise telemetry architecture directly in your browser.',
-        sec3Kick: '03 // VERIFIED ENGINEERING TRACK RECORD',
-        sec3Title: 'Selected Projects &amp; Technical Case Studies',
-        sec3Desc: 'Click <strong>"Executive Case Brief"</strong> on any engagement to review the business challenge, engineered architecture, and measurable outcomes.',
-        ctaTitle: 'Ready to Contribute to High-Impact Engineering Teams',
+        tickerText: 'OPEN FOR GLOBAL ENGINEERING ROLES, SOLAR CLEAN-TECH & INDUSTRIAL IOT COLLABORATION',
+        navSub: 'Electrical • Solar PV • IoT',
+        navPillars: 'Strategic Pillars', navTwin: 'Digital Twin Lab', navCases: 'Case Studies', navConnect: 'Connect',
+        heroUni: 'Universitas Negeri Yogyakarta • D4 Electrical Engineering',
+        heroSummary: 'Engineering high-reliability <strong>Electrical Installations &amp; Protection Systems</strong> compliant with <strong>PUIL / IEC</strong> standards, while driving future-ready innovation in <strong>Solar Photovoltaic (PLTS) Microgrids</strong> and <strong>Enterprise IoT SCADA (ESP32-S3)</strong>.',
+        ctaTwin: 'Launch Interactive Digital Twin', ctaAsk: 'Ask Interview Console', ctaPdf: 'Save Executive PDF',
+        kpi1: 'Industrial Protection &amp; SLD', kpi2: 'Strategic Clean-Energy Vision', kpi3: 'Custom Hardware &amp; Web Stack',
+        capSub: 'Electrical &amp; Solar PV Systems',
+        sec1K: '01 // CORE COMPETENCIES &amp; STRATEGIC VISION',
+        sec1T: 'Three Pillars of Engineering Execution',
+        sec1D: 'Uniting disciplined industrial electrical wiring with scalable solar energy architectures and custom real-time telemetry software.',
+        p1T: 'Electrical Installation &amp; Protection',
+        p1D: 'Hands-on execution of low-voltage distribution boards, industrial contactor motor controls, and fault-resilient protection circuits.',
+        p2T: 'Solar PV (PLTS) &amp; Energy Storage',
+        p2D: 'Dedicated to advancing clean-energy adoption through resilient off-grid and hybrid solar photovoltaic power systems.',
+        p3T: 'Industrial IoT &amp; Custom SCADA Web',
+        p3D: 'Connecting physical electrical hardware with cloud MQTT pipelines, voice actuation, and custom-coded browser dashboards.',
+        sec2K: '02 // LIVE INTERACTIVE DIGITAL TWIN',
+        sec2T: 'Test Real-Time Solar Microgrid, Control Panel &amp; IoT SCADA',
+        sec2D: 'Experience live engineering logic directly in your browser—trip circuit breakers, simulate short-circuit faults, test a 3-phase contactor motor panel, or trigger SCADA alarms.',
+        sec3K: '03 // VERIFIED ENGINEERING TRACK RECORD',
+        sec3T: 'Selected Projects &amp; Executive Case Studies',
+        sec3D: 'Click <strong>"Executive Case Brief"</strong> on any engagement to inspect the engineering challenge, system architecture, and verified outcomes.',
+        ctaTitle: 'Ready to Deliver Immediate Value to Your Engineering Team',
         ctaSub: 'Available for electrical infrastructure projects, solar PV deployment initiatives, industrial IoT integration, and international engineering roles.'
       },
       id: {
-        topAvail: 'TERBUKA UNTUK PELUANG KARIER TEKNIK GLOBAL, MAGANG CLEAN-TECH & KOLABORASI PROYEK',
-        navTag: 'Kelistrikan • PLTS • IoT',
-        navComp: 'Pilar Keahlian', navSim: 'Lab Simulasi', navPort: 'Studi Kasus', navConn: 'Kontak',
-        btnBrief: 'Ringkasan Eksekutif',
-        heroEyebrow: 'Universitas Negeri Yogyakarta • D4 Teknik Elektro',
-        heroSub: '<span>Spesialis Instalasi Listrik</span> &amp; Engineer Energi Panel Surya / IoT',
-        heroDesc: 'Menghadirkan <strong>Instalasi Listrik &amp; Sistem Proteksi</strong> berkeandalan tinggi sesuai standar <strong>PUIL / IEC</strong>, serta mengembangkan solusi masa depan di bidang <strong>Pembangkit Listrik Tenaga Surya (PLTS)</strong> dan <strong>Telemetri IoT Industri (ESP32-S3)</strong> untuk efisiensi operasional berkelanjutan.',
-        ctaCases: 'Lihat Studi Kasus Proyek', ctaSim: 'Uji Simulasi PLTS &amp; IoT', ctaPdf: 'Unduh Profil Eksekutif (PDF)',
-        kpi1: 'Kepatuhan Standar Keselamatan', kpi2: 'Fokus Strategis Energi Surya', kpi3: 'Instalasi Panel hingga Cloud SCADA',
-        capSub: 'D4 Teknik Elektro — UNY',
-        sec1Kick: '01 // KAPABILITAS STRATEGIS',
-        sec1Title: 'Pilar Rekayasa Utama &amp; Visi Energi Bersih',
-        sec1Desc: 'Memadukan ketelitian eksekusi distribusi tenaga listrik di lapangan dengan inovasi energi terbarukan dan pemantauan digital real-time.',
-        p1Title: 'Instalasi Listrik &amp; Sistem Proteksi',
-        p1Desc: 'Eksekusi presisi panel distribusi tegangan rendah, panel kontrol motor industri, serta skema proteksi arus lebih yang andal.',
-        p2Title: 'Energi Panel Surya (PLTS) &amp; Penyimpanan',
-        p2Desc: 'Berkomitmen mendorong transisi energi bersih melalui perancangan arsitektur PLTS Off-Grid dan Hybrid yang tangguh.',
-        p3Title: 'IoT Industri &amp; Telemetri Web',
-        p3Desc: 'Menghubungkan aset kelistrikan fisik dengan analitik cloud, kendali jarak jauh, serta dashboard pemantauan eksekutif.',
-        sec2Kick: '02 // SANDBOX REKAYASA INTERAKTIF',
-        sec2Title: 'Simulasi Produksi Surya, Proteksi &amp; IoT',
-        sec2Desc: 'Mendemonstrasikan logika sistem secara langsung, protokol isolasi pemutus arus, serta arsitektur telemetri di browser Anda.',
-        sec3Kick: '03 // REKAM JEJAK PROYEK TERUJI',
-        sec3Title: 'Proyek Terpilih &amp; Studi Kasus Teknis',
-        sec3Desc: 'Klik <strong>"Executive Case Brief"</strong> pada setiap proyek untuk meninjau tantangan teknis, arsitektur sistem, dan hasil terukur.',
-        ctaTitle: 'Siap Berkontribusi dalam Tim Rekayasa Berdampak Tinggi',
+        tickerText: 'TERBUKA UNTUK PELUANG KARIER TEKNIK GLOBAL, CLEAN-TECH SURYA & KOLABORASI IOT INDUSTRI',
+        navSub: 'Kelistrikan • PLTS • IoT',
+        navPillars: 'Pilar Utama', navTwin: 'Digital Twin Lab', navCases: 'Studi Kasus', navConnect: 'Kontak',
+        heroUni: 'Universitas Negeri Yogyakarta • D4 Teknik Elektro',
+        heroSummary: 'Merancang dan mengeksekusi <strong>Instalasi Listrik &amp; Sistem Proteksi</strong> berkeandalan tinggi sesuai standar <strong>PUIL / IEC</strong>, sekaligus mendorong inovasi masa depan di bidang <strong>Pembangkit Listrik Tenaga Surya (PLTS)</strong> dan <strong>SCADA IoT Industri (ESP32-S3)</strong>.',
+        ctaTwin: 'Jalankan Simulasi Digital Twin', ctaAsk: 'Tanya Konsol Wawancara', ctaPdf: 'Simpan PDF Eksekutif',
+        kpi1: 'Proteksi Industri &amp; SLD', kpi2: 'Visi Strategis Energi Surya', kpi3: 'Hardware &amp; Web Buatan Sendiri',
+        capSub: 'Sistem Kelistrikan &amp; PLTS',
+        sec1K: '01 // KOMPETENSI INTI &amp; VISI STRATEGIS',
+        sec1T: 'Tiga Pilar Eksekusi Rekayasa Teknik',
+        sec1D: 'Memadukan ketelitian instalasi panel listrik industri dengan arsitektur energi surya terukur dan perangkat lunak telemetri real-time.',
+        p1T: 'Instalasi Listrik &amp; Sistem Proteksi',
+        p1D: 'Eksekusi lapangan panel distribusi tegangan rendah, panel kontrol motor kontaktor industri, serta rangkaian proteksi andal.',
+        p2T: 'Energi Panel Surya (PLTS) &amp; Penyimpanan',
+        p2D: 'Berkomitmen mempercepat transisi energi bersih melalui perancangan sistem PLTS Off-Grid dan Hybrid yang tangguh.',
+        p3T: 'IoT Industri &amp; Custom SCADA Web',
+        p3D: 'Menghubungkan perangkat keras kelistrikan dengan broker MQTT cloud, perintah suara, serta dashboard web buatan sendiri.',
+        sec2K: '02 // DIGITAL TWIN INTERAKTIF LANGSUNG',
+        sec2T: 'Uji Simulasi Mikrogrid Surya, Panel Kontrol &amp; IoT SCADA',
+        sec2D: 'Uji langsung logika rekayasa di browser Anda—putuskan MCB, simulasikan gangguan arus lebih, operasikan panel kontaktor 3-fasa, atau uji alarm SCADA.',
+        sec3K: '03 // REKAM JEJAK PROYEK TERUJI',
+        sec3T: 'Proyek Terpilih &amp; Studi Kasus Eksekutif',
+        sec3D: 'Klik <strong>"Executive Case Brief"</strong> pada setiap proyek untuk meninjau tantangan teknis, arsitektur sistem, dan hasil terukur.',
+        ctaTitle: 'Siap Memberikan Kontribusi Nyata bagi Tim Rekayasa Anda',
         ctaSub: 'Tersedia untuk proyek infrastruktur kelistrikan, pengembangan PLTS, integrasi IoT industri, dan posisi teknik berskala internasional.'
       }
     };
 
     function toggleLang() {
-      lang = lang === 'en' ? 'id' : 'en';
+      curLang = curLang === 'en' ? 'id' : 'en';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.getAttribute('data-i18n');
-        if (copy[lang][k]) el.innerHTML = copy[lang][k];
+        if (i18nMap[curLang][k]) el.innerHTML = i18nMap[curLang][k];
       });
     }
 
-    // Initialize
+    // Initialize all modules
     renderCases();
+    updateSolarTwin();
+    drawSolarFlow();
+    drawPanelMimic();
     renderChannels();
-    calcSolar();
-    drawExecFlow();
     renderWattTrend();
     renderWave();
   </script>
