@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galang Lindu Aji — Mahasiswa D4 Teknik Elektro UNY | Electrical, Solar PV & IoT</title>
-  <meta name="description" content="Portofolio resmi Galang Lindu Aji — Mahasiswa D4 Teknik Elektro Universitas Negeri Yogyakarta (UNY) dengan keahlian Instalasi Listrik standar PUIL, Energi Panel Surya (PLTS), Power Electronics, dan sistem IoT ESP32-S3." />
-  <meta name="keywords" content="Galang Lindu Aji, UNY, Universitas Negeri Yogyakarta, D4 Teknik Elektro, Instalasi Listrik, PUIL, Energi Panel Surya, PLTS, Solar PV, IoT ESP32-S3, Power Electronics, Galtech IoT" />
+  <title>Galang Lindu Aji — Mahasiswa UNY D4 Teknik Elektro | Electrical, Solar PV & IoT</title>
+  <meta name="description" content="Portofolio interaktif Galang Lindu Aji — Mahasiswa UNY D4 Teknik Elektro. Spesialis Instalasi Listrik standar PUIL, Energi Panel Surya (PLTS), Power Electronics, serta IoT ESP32-S3." />
+  <meta name="keywords" content="Galang Lindu Aji, UNY, Universitas Negeri Yogyakarta, D4 Teknik Elektro, Instalasi Listrik, PUIL, Energi Panel Surya, PLTS, Solar PV, IoT ESP32-S3, Galtech IoT" />
   <meta name="author" content="Galang Lindu Aji" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://galangportofolio.vercel.app/" />
@@ -13,7 +13,7 @@
   <!-- Open Graph / Social & Google Image Preview -->
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Galang Lindu Aji — D4 Teknik Elektro UNY | Electrical, Solar PV & IoT" />
-  <meta property="og:description" content="Mahasiswa D4 Teknik Elektro UNY dengan spesialisasi Instalasi Listrik & Proteksi PUIL, pengembangan Energi Panel Surya (PLTS), serta sistem kendali IoT ESP32-S3." />
+  <meta property="og:description" content="Portofolio interaktif Mahasiswa D4 Teknik Elektro UNY — Instalasi Listrik PUIL, Energi Panel Surya (PLTS), dan Sistem Telemetri IoT ESP32-S3." />
   <meta property="og:url" content="https://galangportofolio.vercel.app/" />
   <meta property="og:image" content="https://galangportofolio.vercel.app/profil-galang.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -27,12 +27,8 @@
     "name": "Galang Lindu Aji",
     "url": "https://galangportofolio.vercel.app/",
     "image": "https://galangportofolio.vercel.app/profil-galang.jpg",
-    "jobTitle": "Mahasiswa D4 Teknik Elektro — Electrical, Solar PV & IoT Engineer",
+    "jobTitle": "Mahasiswa UNY D4 Teknik Elektro — Electrical, Solar PV & IoT Engineer",
     "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "Universitas Negeri Yogyakarta"
-    },
-    "alumniOf": {
       "@type": "CollegeOrUniversity",
       "name": "Universitas Negeri Yogyakarta"
     },
@@ -42,7 +38,7 @@
       "Internet of Things (ESP32-S3 & ESP8266)",
       "Power Electronics & DC-DC Converters",
       "MQTT Real-Time Telemetry",
-      "Analog Sensor & Control Circuits"
+      "Custom Web Engineering & Interactive UI"
     ]
   }
   </script>
@@ -52,6 +48,7 @@
       --bg-main: #050a14;
       --bg-card: #0b1324;
       --bg-card-alt: #0f1a30;
+      --bg-nav: rgba(5, 10, 20, 0.88);
       --border: #1b2a47;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
@@ -59,8 +56,26 @@
       --accent-blue: #38bdf8;
       --accent-amber: #fbbf24;
       --accent-red: #f87171;
+      --shadow-card: 0 20px 45px rgba(0, 0, 0, 0.45);
+      --spotlight: rgba(0, 229, 168, 0.12);
       --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
       --font-mono: 'Consolas', 'Courier New', monospace;
+    }
+
+    body.light-theme {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f8fafc;
+      --bg-nav: rgba(255, 255, 255, 0.9);
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-teal: #059669;
+      --accent-blue: #0284c7;
+      --accent-amber: #d97706;
+      --accent-red: #dc2626;
+      --shadow-card: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --spotlight: rgba(5, 150, 105, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -70,74 +85,101 @@
       font-family: var(--font-sans);
       line-height: 1.65;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    svg { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    svg { width: 17px; height: 17px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    /* Top Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 90;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-blue), var(--accent-amber));
+      transition: width 0.08s linear;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
 
     /* Navbar */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(5, 10, 20, 0.9);
+      background: var(--bg-nav);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       display: flex; align-items: center; justify-content: space-between;
-      height: 72px; gap: 16px;
+      height: 70px; gap: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
     .brand-logo {
-      width: 42px; height: 42px; border-radius: 11px;
+      width: 40px; height: 40px; border-radius: 10px;
       background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
       color: #031019; font-weight: 800; font-size: 14px;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 0 18px rgba(0, 229, 168, 0.25);
     }
-    .brand-title { font-weight: 700; font-size: 16px; line-height: 1.2; }
+    .brand-title { font-weight: 700; font-size: 15.5px; line-height: 1.2; }
     .brand-sub { font-size: 11px; color: var(--accent-blue); font-family: var(--font-mono); }
 
-    .nav-links { display: flex; gap: 20px; font-size: 13.5px; color: var(--text-muted); font-weight: 500; }
+    .nav-links { display: flex; gap: 18px; font-size: 13.5px; color: var(--text-muted); font-weight: 500; }
     .nav-links a:hover { color: var(--accent-teal); }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .btn-outline {
-      padding: 7px 13px; border-radius: 8px; font-size: 12px; font-weight: 600;
-      border: 1px solid rgba(0, 229, 168, 0.45); color: var(--accent-teal);
-      transition: 0.2s;
+    .btn-chip {
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); color: var(--text-main); background: var(--bg-card);
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
     }
-    .btn-outline:hover { background: rgba(0, 229, 168, 0.12); }
+    .btn-chip:hover { border-color: var(--accent-teal); color: var(--accent-teal); }
+    .kbd-hint {
+      font-family: var(--font-mono); font-size: 10px; padding: 1px 5px;
+      border-radius: 4px; background: rgba(148, 163, 184, 0.16); color: var(--text-muted);
+    }
+
+    /* Interactive Spotlight Cards */
+    .spot-card {
+      position: relative; overflow: hidden;
+      background: var(--bg-card); border: 1px solid var(--border);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .spot-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 65%);
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .spot-card:hover::before { opacity: 1; }
+    .spot-card:hover { border-color: var(--accent-teal); transform: translateY(-2px); box-shadow: var(--shadow-card); }
 
     /* Hero Section */
     .hero {
-      position: relative; padding: 68px 0 60px;
+      position: relative; padding: 62px 0 58px;
       border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.08), transparent 45%),
-                  radial-gradient(circle at 15% 75%, rgba(0, 229, 168, 0.07), transparent 45%);
       overflow: hidden;
     }
     #pcbCanvas {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      pointer-events: none; opacity: 0.35;
+      pointer-events: none; opacity: 0.4;
     }
     .hero-grid {
       position: relative; z-index: 2;
-      display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 40px; align-items: center;
+      display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 38px; align-items: center;
     }
     .status-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(0, 229, 168, 0.08); border: 1px solid rgba(0, 229, 168, 0.35);
+      padding: 5px 13px; border-radius: 999px;
+      background: rgba(0, 229, 168, 0.09); border: 1px solid rgba(0, 229, 168, 0.35);
       color: var(--accent-teal); font-size: 11px; font-family: var(--font-mono);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .dot-pulse {
       width: 8px; height: 8px; border-radius: 50%; background: var(--accent-teal);
       box-shadow: 0 0 10px var(--accent-teal);
+      animation: pulse 1.8s infinite;
     }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
     .uni-badge {
       display: inline-flex; align-items: center; gap: 8px;
       font-family: var(--font-mono); font-size: 12.5px; font-weight: 700;
@@ -145,34 +187,36 @@
       border: 1px solid rgba(251, 191, 36, 0.35);
       padding: 5px 12px; border-radius: 7px; margin-bottom: 12px;
     }
-    .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; letter-spacing: -0.5px; }
+    .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.08; margin-bottom: 10px; letter-spacing: -0.6px; }
     .hero-role {
-      font-size: 19px; font-weight: 700; color: var(--accent-teal); margin-bottom: 16px;
+      font-size: 18.5px; font-weight: 700; color: var(--accent-teal); margin-bottom: 14px;
+      min-height: 28px;
     }
-    .hero-desc { color: var(--text-muted); font-size: 15px; max-width: 610px; margin-bottom: 26px; }
+    .cursor-blink {
+      display: inline-block; width: 2px; height: 18px; background: var(--accent-teal);
+      vertical-align: middle; margin-left: 3px; animation: pulse 0.9s infinite;
+    }
+    .hero-desc { color: var(--text-muted); font-size: 15px; max-width: 610px; margin-bottom: 24px; }
     .hero-desc strong { color: var(--text-main); }
 
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 26px; }
     .btn-primary {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
       background: linear-gradient(135deg, var(--accent-teal), #10b981); color: #041019;
-      box-shadow: 0 6px 22px rgba(0, 229, 168, 0.25); transition: 0.2s;
+      box-shadow: 0 6px 20px rgba(0, 229, 168, 0.25); transition: 0.2s;
     }
     .btn-primary:hover { transform: translateY(-2px); }
     .btn-secondary {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      padding: 12px 17px; border-radius: 10px; font-weight: 600; font-size: 13.5px;
       background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main);
       transition: 0.2s;
     }
-    .btn-secondary:hover { border-color: var(--accent-blue); background: var(--bg-card-alt); }
+    .btn-secondary:hover { border-color: var(--accent-blue); }
 
     .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 560px; }
-    .stat-box {
-      background: var(--bg-card); border: 1px solid var(--border);
-      padding: 13px 14px; border-radius: 11px;
-    }
+    .stat-box { padding: 12px 14px; border-radius: 11px; }
     .stat-val { font-weight: 800; font-size: 15px; color: var(--accent-amber); font-family: var(--font-mono); }
     .stat-lbl { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
 
@@ -181,20 +225,18 @@
       background: linear-gradient(180deg, var(--bg-card-alt), var(--bg-card));
       border: 1px solid rgba(0, 229, 168, 0.35);
       border-radius: 20px; padding: 16px;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--shadow-card);
     }
     .photo-frame {
       position: relative; border-radius: 14px; overflow: hidden;
       border: 1px solid var(--border);
       aspect-ratio: 1 / 1; background: #0a1220;
     }
-    .photo-frame img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .photo-fallback {
       position: absolute; inset: 0; display: none; flex-direction: column;
       align-items: center; justify-content: center; text-align: center;
-      padding: 20px; background: #0d172a; color: var(--text-muted); font-size: 13px;
+      padding: 20px; background: #0d172a; color: #cbd5e1; font-size: 13px;
     }
     .photo-badge {
       position: absolute; bottom: 12px; left: 12px; right: 12px;
@@ -202,49 +244,40 @@
       border: 1px solid rgba(0, 229, 168, 0.35); border-radius: 11px;
       padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .photo-badge strong { font-size: 13.5px; display: block; color: var(--text-main); }
-    .photo-badge span { font-size: 11px; color: var(--accent-teal); font-family: var(--font-mono); }
+    .photo-badge strong { font-size: 13.5px; display: block; color: #f8fafc; }
+    .photo-badge span { font-size: 11px; color: #00e5a8; font-family: var(--font-mono); }
     .uni-tag {
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--accent-blue); padding: 4px 9px; border-radius: 6px;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8; padding: 4px 9px; border-radius: 6px;
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; white-space: nowrap;
     }
 
-    /* Sections */
-    section { padding: 66px 0; border-bottom: 1px solid var(--border); }
-    .sec-head { margin-bottom: 34px; }
+    /* Sections & Reveal */
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .sec-head { margin-bottom: 32px; }
     .sec-tag {
       font-family: var(--font-mono); font-size: 12px; color: var(--accent-teal);
       text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
     }
     .sec-head h2 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
-    .sec-head p { color: var(--text-muted); font-size: 14.5px; max-width: 700px; }
+    .sec-head p { color: var(--text-muted); font-size: 14.5px; max-width: 720px; }
 
     /* Recruiter Value Grid */
     .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .value-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 22px; transition: 0.2s;
-    }
-    .value-card:hover { border-color: var(--accent-blue); transform: translateY(-2px); }
-    .value-num {
-      font-family: var(--font-mono); font-size: 12px; font-weight: 800;
-      color: var(--accent-teal); margin-bottom: 8px;
-    }
+    .value-card { border-radius: 14px; padding: 22px; }
+    .value-num { font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--accent-teal); margin-bottom: 8px; }
     .value-card h3 { font-size: 16.5px; margin-bottom: 8px; }
     .value-card p { font-size: 13.5px; color: var(--text-muted); }
 
-    /* Focus Grid (Instalasi Listrik & Visi PLTS) */
+    /* Focus Grid */
     .focus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .focus-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px; transition: 0.2s;
-    }
-    .focus-card:hover { border-color: var(--accent-teal); }
+    .focus-card { border-radius: 16px; padding: 24px; }
     .focus-icon {
       width: 44px; height: 44px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
     }
     .icon-amber { background: rgba(251, 191, 36, 0.14); color: var(--accent-amber); border: 1px solid rgba(251, 191, 36, 0.35); }
     .icon-teal { background: rgba(0, 229, 168, 0.14); color: var(--accent-teal); border: 1px solid rgba(0, 229, 168, 0.35); }
@@ -253,32 +286,32 @@
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
       font-size: 11px; font-family: var(--font-mono); padding: 4px 9px;
-      border-radius: 6px; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 6px; background: rgba(148, 163, 184, 0.08); border: 1px solid var(--border);
       color: var(--text-main);
     }
 
     /* Engineering Lab */
     .lab-box {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px;
+      border-radius: 16px; padding: 24px; box-shadow: var(--shadow-card);
     }
     .lab-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
     .tab-btn {
       padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
-      color: var(--text-muted); background: rgba(255,255,255,0.03); border: 1px solid transparent;
+      color: var(--text-muted); background: rgba(148, 163, 184, 0.08); border: 1px solid transparent;
     }
     .tab-btn.active {
-      background: rgba(0, 229, 168, 0.12); color: var(--accent-teal);
-      border-color: rgba(0, 229, 168, 0.4);
+      background: rgba(0, 229, 168, 0.14); color: var(--accent-teal);
+      border-color: rgba(0, 229, 168, 0.45);
     }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
     .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
     .sim-card {
-      background: #070d19; border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+      background: var(--bg-card-alt); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
     }
-    .sim-card h4 { font-size: 13.5px; color: var(--accent-blue); margin-bottom: 12px; font-family: var(--font-mono); }
+    .sim-card h4 { font-size: 13px; color: var(--accent-blue); margin-bottom: 12px; font-family: var(--font-mono); }
     .control-row { margin-bottom: 14px; }
     .control-row label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
     input[type="range"] { width: 100%; accent-color: var(--accent-teal); }
@@ -303,48 +336,47 @@
 
     .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .metric-item {
-      background: var(--bg-card); border: 1px solid var(--border); padding: 12px; border-radius: 8px;
+      background: var(--bg-card); border: 1px solid var(--border); padding: 11px 12px; border-radius: 8px;
     }
     .metric-item span { font-size: 11px; color: var(--text-muted); display: block; }
-    .metric-item strong { font-size: 18px; font-family: var(--font-mono); color: var(--accent-teal); }
+    .metric-item strong { font-size: 17px; font-family: var(--font-mono); color: var(--accent-teal); }
 
     /* Projects */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .filter-btn {
       padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      border: 1px solid var(--border); color: var(--text-muted);
+      border: 1px solid var(--border); color: var(--text-muted); background: var(--bg-card);
     }
     .filter-btn.active { background: var(--accent-teal); color: #041019; border-color: var(--accent-teal); }
 
     .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .proj-card {
-      background: var(--bg-card); border: 1px solid var(--border);
       border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: 0.2s;
     }
-    .proj-card:hover { border-color: rgba(0, 229, 168, 0.45); }
     .proj-cat { font-size: 11px; font-family: var(--font-mono); color: var(--accent-amber); margin-bottom: 6px; }
     .proj-card h3 { font-size: 18px; margin-bottom: 8px; }
     .proj-card p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 12px; }
     .impact-pill {
-      font-size: 12px; color: var(--accent-teal); background: rgba(0, 229, 168, 0.08);
+      font-size: 12px; color: var(--accent-teal); background: rgba(0, 229, 168, 0.09);
       border: 1px solid rgba(0, 229, 168, 0.25); padding: 6px 10px; border-radius: 7px;
       margin-bottom: 10px;
     }
     .proj-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
 
-    /* Tech Stack Matrix */
-    .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .stack-box {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px;
+    /* Meta Website Architecture Section (Proof of Web Engineering) */
+    .arch-banner {
+      background: linear-gradient(135deg, rgba(0, 229, 168, 0.08), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(0, 229, 168, 0.35);
+      border-radius: 16px; padding: 26px;
     }
-    .stack-box h4 { font-size: 13px; color: var(--accent-blue); font-family: var(--font-mono); margin-bottom: 10px; }
-    .stack-box ul { list-style: none; font-size: 13px; color: var(--text-muted); }
-    .stack-box li { padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); }
-    .stack-box li:last-child { border-bottom: none; }
+    .arch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+    .arch-item {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px; padding: 14px;
+    }
+    .arch-item strong { display: block; font-family: var(--font-mono); font-size: 15px; color: var(--accent-blue); margin-bottom: 4px; }
+    .arch-item span { font-size: 12px; color: var(--text-muted); }
 
-    /* Modal */
+    /* Interactive CLI Terminal Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 14, 0.85);
       display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
@@ -352,16 +384,30 @@
     .modal-backdrop.open { display: flex; }
     .modal-box {
       background: var(--bg-card); border: 1px solid var(--accent-teal);
-      border-radius: 16px; max-width: 620px; width: 100%; padding: 26px;
-      max-height: 85vh; overflow-y: auto;
+      border-radius: 16px; max-width: 640px; width: 100%; padding: 24px;
+      max-height: 85vh; overflow-y: auto; box-shadow: 0 25px 60px rgba(0,0,0,0.65);
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-close { color: var(--text-muted); font-size: 20px; padding: 4px 8px; }
+
+    .term-window {
+      background: #040811; color: #e2e8f0; font-family: var(--font-mono);
+      border: 1px solid #1e293b; border-radius: 12px; padding: 16px; font-size: 13px;
+    }
+    .term-output { max-height: 250px; overflow-y: auto; margin-bottom: 12px; line-height: 1.55; }
+    .term-line { margin-bottom: 6px; }
+    .term-prompt { color: #00e5a8; font-weight: 700; }
+    .term-input-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid #1e293b; padding-top: 10px; }
+    .term-input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: #f8fafc; font-family: var(--font-mono); font-size: 13px;
+    }
+
     .star-block {
-      background: #070d19; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--bg-card-alt); border: 1px solid var(--border); border-radius: 10px;
       padding: 12px 14px; margin-bottom: 10px; font-size: 13.5px;
     }
-    .star-block strong { color: var(--accent-amber); display: block; font-size: 12px; font-family: var(--font-mono); margin-bottom: 3px; }
+    .star-block strong { color: var(--accent-amber); display: block; font-size: 11.5px; font-family: var(--font-mono); margin-bottom: 3px; }
     .modal-list { padding-left: 18px; font-size: 13px; color: var(--text-main); margin-top: 8px; }
     .modal-list li { margin-bottom: 6px; }
 
@@ -369,22 +415,23 @@
 
     @media (max-width: 920px) {
       .hero-grid, .focus-grid, .sim-grid, .proj-grid { grid-template-columns: 1fr; }
-      .value-grid, .stack-grid { grid-template-columns: 1fr 1fr; }
+      .value-grid, .arch-grid { grid-template-columns: 1fr 1fr; }
       .nav-links { display: none; }
       .hero h1 { font-size: 36px; }
     }
     @media (max-width: 560px) {
-      .value-grid, .stack-grid { grid-template-columns: 1fr; }
+      .value-grid, .arch-grid { grid-template-columns: 1fr; }
     }
     @media print {
-      header, #pcbCanvas, .hero-btns, #lab, .filter-bar, .proj-footer button { display: none !important; }
-      body { background: #fff; color: #000; }
-      .hero, section { padding: 20px 0; border-color: #ccc; }
-      .stat-box, .value-card, .focus-card, .proj-card, .stack-box { border: 1px solid #ccc; background: #fff; color: #000; }
+      header, #pcbCanvas, #scrollProgress, .hero-btns, #lab, .filter-bar, .proj-footer button { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .hero, section { padding: 18px 0; border-color: #ccc; }
+      .spot-card, .arch-item { border: 1px solid #ccc; background: #fff; color: #000; box-shadow: none; }
     }
   </style>
 </head>
 <body>
+  <div id="scrollProgress"></div>
 
   <!-- Header -->
   <header>
@@ -393,7 +440,7 @@
         <div class="brand-logo">GLA</div>
         <div>
           <div class="brand-title">Galang Lindu Aji</div>
-          <div class="brand-sub">D4 Teknik Elektro • UNY</div>
+          <div class="brand-sub">UNY • D4 Teknik Elektro</div>
         </div>
       </a>
       <nav class="nav-links">
@@ -401,11 +448,15 @@
         <a href="#keahlian" data-i18n="navSkills">Instalasi & PLTS</a>
         <a href="#lab" data-i18n="navLab">Live Simulator</a>
         <a href="#proyek" data-i18n="navProjects">Studi Kasus (5)</a>
-        <a href="#stack" data-i18n="navStack">Tools</a>
+        <a href="#arsitektur" data-i18n="navArch">Arsitektur Web</a>
       </nav>
       <div class="nav-actions">
-        <button class="btn-outline" onclick="window.print()" data-i18n="btnPrint">Cetak Profil</button>
-        <button class="btn-outline" id="langToggle" onclick="toggleLang()">ID</button>
+        <button class="btn-chip" onclick="openTerminal()" title="Buka Interactive CLI Terminal">
+          <span>&gt;_ CLI</span>
+          <span class="kbd-hint">Ctrl+K</span>
+        </button>
+        <button class="btn-chip" id="themeBtn" onclick="toggleTheme()" title="Ganti Tema Terang/Gelap">☀/☾</button>
+        <button class="btn-chip" id="langToggle" onclick="toggleLang()">ID</button>
       </div>
     </div>
   </header>
@@ -417,41 +468,43 @@
       <div>
         <div class="status-pill">
           <span class="dot-pulse"></span>
-          <span>OPEN FOR INTERNSHIP, ENGINEERING ROLES & COLLABORATION</span>
+          <span>SYSTEM ONLINE • READY FOR INTERVIEW & ENGINEERING ROLES</span>
         </div>
         <div class="uni-badge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
           <span data-i18n="uniLabel">Mahasiswa UNY — D4 Teknik Elektro (Sarjana Terapan)</span>
         </div>
         <h1>Galang Lindu Aji</h1>
-        <div class="hero-role" data-i18n="heroRole">Electrical Installation Specialist • Solar Energy (PLTS) & IoT Engineer</div>
+        <div class="hero-role">
+          <span id="typewriterText">Electrical Installation • Solar Energy (PLTS) & IoT Engineer</span><span class="cursor-blink"></span>
+        </div>
         <p class="hero-desc" data-i18n="heroDesc">
-          Mahasiswa vokasi terapan yang menggabungkan ketelitian praktik <strong>Instalasi Listrik & Sistem Proteksi</strong> berstandar <strong>PUIL</strong> (panel kontrol kontaktor, MCB 3-Fasa/1-Fasa, SLD, dan grounding) dengan pengembangan teknologi masa depan pada <strong>Energi Panel Surya (PLTS)</strong> serta sistem otomasi & telemetri <strong>IoT ESP32-S3</strong>.
+          Mahasiswa vokasi terapan yang memadukan praktik <strong>Instalasi Listrik & Sistem Proteksi</strong> berstandar <strong>PUIL</strong> (panel kontrol kontaktor, MCB 3-Fasa/1-Fasa, SLD, grounding) dengan pengembangan teknologi masa depan pada <strong>Energi Panel Surya (PLTS)</strong> serta ekosistem <strong>IoT ESP32-S3 & Custom Web Telemetry</strong>.
         </p>
         <div class="hero-btns">
           <a href="#lab" class="btn-primary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span data-i18n="btnLab">Coba Simulator PLTS & IoT</span>
+            <span data-i18n="btnLab">Uji Simulator Interaktif</span>
           </a>
-          <a href="#proyek" class="btn-secondary">
-            <span data-i18n="btnProj">Lihat Studi Kasus Proyek</span>
-          </a>
-          <a href="#kontak" class="btn-secondary">
-            <span data-i18n="btnHire">Hubungi Saya</span>
-          </a>
+          <button class="btn-secondary" onclick="openTerminal()">
+            <span>&gt;_ Buka Terminal CLI</span>
+          </button>
+          <button class="btn-secondary" onclick="window.print()">
+            <span data-i18n="btnPrint">Cetak Profil (PDF)</span>
+          </button>
         </div>
         <div class="hero-stats">
-          <div class="stat-box">
+          <div class="stat-box spot-card">
             <div class="stat-val">D4 UNY</div>
             <div class="stat-lbl" data-i18n="stat1">Vokasi Teknik Elektro</div>
           </div>
-          <div class="stat-box">
+          <div class="stat-box spot-card">
             <div class="stat-val">PUIL & PLTS</div>
             <div class="stat-lbl" data-i18n="stat2">Instalasi & Energi Surya</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-val">End-to-End</div>
-            <div class="stat-lbl" data-i18n="stat3">Hardware hingga Web IoT</div>
+          <div class="stat-box spot-card">
+            <div class="stat-val">Full-Stack IoT</div>
+            <div class="stat-lbl" data-i18n="stat3">Panel Listrik hingga Web</div>
           </div>
         </div>
       </div>
@@ -466,7 +519,7 @@
           />
           <div id="photoFallback" class="photo-fallback">
             <strong>Foto Profil Siap Dipasang</strong>
-            <p style="margin-top:6px;">Pastikan file <code>profil-galang.jpg</code> berada di folder utama repositori GitHub Anda.</p>
+            <p style="margin-top:6px;">Unggah foto Anda ke repositori GitHub dengan nama <code>profil-galang.jpg</code> agar tampil di bingkai ini.</p>
           </div>
           <div class="photo-badge">
             <div>
@@ -480,50 +533,50 @@
     </div>
   </section>
 
-  <!-- Recruiter Value Proposition (Why Hire Me) -->
-  <section id="keunggulan">
+  <!-- Recruiter Value Proposition -->
+  <section id="keunggulan" class="reveal">
     <div class="container">
       <div class="sec-head">
         <div class="sec-tag">// ENGINEERING VALUE PROPOSITION</div>
         <h2 data-i18n="whyTitle">Mengapa Memilih Saya di Tim Teknik Anda?</h2>
-        <p data-i18n="whySub">Sebagai mahasiswa D4 Teknik Elektro UNY yang berorientasi pada praktik lapangan, saya terbiasa mengeksekusi sistem dari tahap perancangan skematik hingga pengujian beban nyata.</p>
+        <p data-i18n="whySub">Sebagai mahasiswa D4 Teknik Elektro UNY yang terbiasa dengan praktik laboratorium maupun pengembangan perangkat lunak, saya mampu menjembatani sistem kelistrikan fisik dengan kontrol digital modern.</p>
       </div>
       <div class="value-grid">
-        <div class="value-card">
-          <div class="value-num">01 // HANDS-ON EXECUTION</div>
-          <h3 data-i18n="v1Title">Siap Praktik Lapangan & Troubleshooting</h3>
-          <p data-i18n="v1Desc">Terbiasa merakit pengawatan panel kontrol kontaktor, mengukur tegangan antar-fasa & grounding, serta melakukan pelacakan gangguan (troubleshooting) pada rangkaian daya maupun mikrokontroler.</p>
+        <div class="value-card spot-card">
+          <div class="value-num">01 // FIELD & PANEL EXECUTION</div>
+          <h3 data-i18n="v1Title">Terampil Instalasi Listrik & Troubleshooting</h3>
+          <p data-i18n="v1Desc">Terbiasa merakit pengawatan panel kontrol kontaktor, membaca Single Line Diagram (SLD), menguji proteksi MCB 1-Fasa/3-Fasa, dan melacak gangguan rangkaian dengan sistematis.</p>
         </div>
-        <div class="value-card">
-          <div class="value-num">02 // END-TO-END INTEGRATION</div>
-          <h3 data-i18n="v2Title">Integrasi Sistem Utuh (Hardware ke Cloud)</h3>
-          <p data-i18n="v2Desc">Mampu menghubungkan sisi kelistrikan tegangan kerja, sensor industri, firmware ESP32-S3, broker MQTT, hingga antarmuka dashboard monitoring web secara mandiri.</p>
+        <div class="value-card spot-card">
+          <div class="value-num">02 // HARDWARE + SOFTWARE</div>
+          <h3 data-i18n="v2Title">Membangun Sistem & Antarmuka Sendiri</h3>
+          <p data-i18n="v2Desc">Tidak hanya merakit hardware ESP32-S3 dan sensor, tetapi juga mampu memprogram firmware, broker MQTT, hingga dashboard web real-time seperti website portofolio ini.</p>
         </div>
-        <div class="value-card">
-          <div class="value-num">03 // CLEAN ENERGY VISION</div>
-          <h3 data-i18n="v3Title">Adaptif terhadap Teknologi PLTS & Smart Grid</h3>
-          <p data-i18n="v3Desc">Memiliki ketertarikan kuat pada transisi energi terbarukan (Panel Surya Off-Grid/Hybrid, manajemen baterai Lithium, dan konverter daya efisiensi tinggi).</p>
+        <div class="value-card spot-card">
+          <div class="value-num">03 // SOLAR PV FUTURE FOCUS</div>
+          <h3 data-i18n="v3Title">Fokus Masa Depan pada Energi Panel Surya</h3>
+          <p data-i18n="v3Desc">Memiliki visi kuat pada pengembangan teknologi PLTS (Off-Grid/Hybrid), manajemen baterai Lithium 18650, serta konverter daya DC-DC efisiensi tinggi.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Keahlian Utama & Visi Masa Depan -->
-  <section id="keahlian">
+  <section id="keahlian" class="reveal">
     <div class="container">
       <div class="sec-head">
         <div class="sec-tag">// CORE COMPETENCY & FUTURE VISION</div>
         <h2 data-i18n="skillTitle">Keahlian Instalasi Listrik & Visi Energi Panel Surya</h2>
-        <p data-i18n="skillSub">Perpaduan fondasi instalasi tenaga listrik berstandar keselamatan dengan inovasi energi surya masa depan.</p>
+        <p data-i18n="skillSub">Kombinasi ketelitian standar keselamatan ketenagalistrikan dengan inovasi energi terbarukan.</p>
       </div>
 
       <div class="focus-grid">
-        <div class="focus-card">
+        <div class="focus-card spot-card">
           <div class="focus-icon icon-amber">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
           <h3 data-i18n="c1Title">Instalasi Listrik & Sistem Proteksi (Standar PUIL)</h3>
-          <p data-i18n="c1Desc">Terampil dalam merangkai panel kontrol motor dan distribusi (DOL, Star-Delta, kontaktor magnetik, TOR, push button & pilot lamp), membaca Single Line Diagram (SLD), penentuan kapasitas MCB 1-Fasa & 3-Fasa, serta pemeriksaan pembumian (grounding).</p>
+          <p data-i18n="c1Desc">Menguasai pengawatan panel kontrol motor dan distribusi (DOL, Star-Delta, kontaktor magnetik, TOR, push button & pilot lamp), pembacaan SLD, penentuan rating MCB 1-Fasa & 3-Fasa, serta verifikasi pembumian (grounding).</p>
           <div class="tag-list">
             <span class="tag">Panel Kontaktor & TOR</span>
             <span class="tag">MCB 1-Fasa & 3-Fasa</span>
@@ -532,12 +585,12 @@
           </div>
         </div>
 
-        <div class="focus-card">
+        <div class="focus-card spot-card">
           <div class="focus-icon icon-teal">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
           </div>
           <h3 data-i18n="c2Title">Visi Masa Depan: Energi Panel Surya (PLTS) & Smart Grid</h3>
-          <p data-i18n="c2Desc">Berfokus pada pengembangan pembangkit listrik tenaga surya (Off-Grid & Hybrid), perancangan paket baterai Lithium 18650, MPPT/Solar Charge Controller, serta integrasi monitoring daya berbasis IoT (ESP32-S3 & MQTT) untuk efisiensi energi.</p>
+          <p data-i18n="c2Desc">Berfokus pada pengembangan pembangkit listrik tenaga surya (Off-Grid & Hybrid), perancangan baterai Lithium 18650, MPPT/Solar Charge Controller, serta integrasi monitoring daya berbasis IoT (ESP32-S3 & MQTT).</p>
           <div class="tag-list">
             <span class="tag">PLTS Off-Grid & Hybrid</span>
             <span class="tag">MPPT & Battery Pack 18650</span>
@@ -550,26 +603,26 @@
   </section>
 
   <!-- Live Engineering Lab -->
-  <section id="lab">
+  <section id="lab" class="reveal">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-tag">// INTERACTIVE ENGINEERING PROOF</div>
+        <div class="sec-tag">// INTERACTIVE ENGINEERING & WEB CANVAS DEMO</div>
         <h2>Live Engineering Lab</h2>
-        <p>Simulasi interaktif yang dapat diuji langsung oleh pewawancara untuk melihat logika proteksi PLTS, kendali relay IoT, dan respons konverter daya.</p>
+        <p>Uji langsung simulasi diagram aliran daya PLTS & proteksi MCB, kontrol relay IoT dengan perintah suara, serta osiloskop konverter DC-DC.</p>
       </div>
 
       <div class="lab-box">
         <div class="lab-tabs">
-          <button class="tab-btn active" onclick="switchTab('solar', this)">1. Solar PV (PLTS) & Proteksi MCB</button>
-          <button class="tab-btn" onclick="switchTab('iot', this)">2. Galtech IoT 8-Channel Relay</button>
+          <button class="tab-btn active" onclick="switchTab('solar', this)">1. Solar PV (PLTS) & Diagram Aliran Daya</button>
+          <button class="tab-btn" onclick="switchTab('iot', this)">2. Galtech IoT Relay & Voice Control</button>
           <button class="tab-btn" onclick="switchTab('dcdc', this)">3. Osiloskop DC-DC Converter</button>
         </div>
 
-        <!-- Tab 1: Solar PV & Instalasi -->
+        <!-- Tab 1: Solar PV & Animated Schematic -->
         <div id="tab-solar" class="tab-panel active">
           <div class="sim-grid">
             <div class="sim-card">
-              <h4>[SIMULASI IRADIASI SURYA & PROTEKSI MCB]</h4>
+              <h4>[KONTROL IRADIASI SURYA & PROTEKSI MCB]</h4>
               <div class="control-row">
                 <label><span>Iradiasi Matahari (3x Panel Surya)</span><strong id="irrVal">850 W/m²</strong></label>
                 <input type="range" id="irrSlider" min="100" max="1000" value="850" oninput="updateSolarSim()" />
@@ -582,38 +635,41 @@
                   MCB 1-Fasa (Beban 12V)<br><span style="color:var(--accent-teal)">STATUS: ON (TERHUBUNG)</span>
                 </button>
               </div>
+              <div class="metric-grid" style="margin-top:14px;">
+                <div class="metric-item"><span>Daya Masuk PV</span><strong id="pvWatt">255.0 W</strong></div>
+                <div class="metric-item"><span>Tegangan Baterai 18650</span><strong id="batVolt">13.4 V</strong></div>
+                <div class="metric-item"><span>Arus Pengisian SCC</span><strong id="sccAmp">19.0 A</strong></div>
+                <div class="metric-item"><span>Status Proteksi PUIL</span><strong id="puilStatus" style="font-size:12.5px;">AMAN • NORMAL</strong></div>
+              </div>
             </div>
 
             <div class="sim-card">
-              <h4>[TELEMETRI DAYA & STATUS PROTEKSI]</h4>
-              <div class="metric-grid">
-                <div class="metric-item"><span>Daya Masuk PV</span><strong id="pvWatt">255.0 W</strong></div>
-                <div class="metric-item"><span>Tegangan Bank Baterai</span><strong id="batVolt">13.4 V</strong></div>
-                <div class="metric-item"><span>Arus Pengisian SCC</span><strong id="sccAmp">19.0 A</strong></div>
-                <div class="metric-item"><span>Status Proteksi PUIL</span><strong id="puilStatus" style="font-size:13px;">AMAN • NORMAL</strong></div>
-              </div>
+              <h4>[LIVE POWER FLOW SCHEMATIC CANVAS]</h4>
+              <canvas id="solarFlowCanvas" width="460" height="235" style="width:100%; background:#040811; border-radius:8px; border:1px solid var(--border);"></canvas>
+              <p style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">Klik tombol MCB di sebelah kiri untuk melihat pemutusan aliran arus secara visual pada diagram.</p>
             </div>
           </div>
         </div>
 
-        <!-- Tab 2: IoT Relay -->
+        <!-- Tab 2: IoT Relay + Live Watt Chart + Voice -->
         <div id="tab-iot" class="tab-panel">
           <div class="sim-grid">
             <div class="sim-card">
-              <h4>[ESP32-S3 • 8-CHANNEL RELAY 12V]</h4>
+              <h4>[ESP32-S3 • 8-CHANNEL RELAY & VOICE COMMAND]</h4>
               <div class="relay-grid" id="relayGrid"></div>
-              <div style="margin-top:14px; display:flex; gap:10px;">
-                <button class="btn-outline" onclick="toggleAllRelays(true)">Nyalakan Semua</button>
-                <button class="btn-outline" onclick="toggleAllRelays(false)">Matikan Semua</button>
+              <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;">
+                <button class="btn-chip" onclick="toggleAllRelays(true)">Nyalakan Semua</button>
+                <button class="btn-chip" onclick="toggleAllRelays(false)">Matikan Semua</button>
+                <button class="btn-chip" id="voiceBtn" onclick="startVoiceDemo()" style="border-color:var(--accent-blue); color:var(--accent-blue);">🎤 Perintah Suara</button>
               </div>
+              <p id="voiceStatus" style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">Coba ucapkan: "nyalakan semua" atau "matikan semua".</p>
             </div>
             <div class="sim-card">
-              <h4>[MONITORING BEBAN REAL-TIME]</h4>
+              <h4>[LIVE WATT TELEMETRY CHART]</h4>
+              <canvas id="wattChartCanvas" width="460" height="145" style="width:100%; background:#040811; border-radius:8px; border:1px solid var(--border); margin-bottom:10px;"></canvas>
               <div class="metric-grid">
                 <div class="metric-item"><span>Channel Aktif</span><strong id="activeLamps">2 / 8 CH</strong></div>
-                <div class="metric-item"><span>Estimasi Daya Beban</span><strong id="iotWatt">24.0 W</strong></div>
-                <div class="metric-item"><span>Protokol Telemetri</span><strong style="font-size:13px;">MQTT / EMQX</strong></div>
-                <div class="metric-item"><span>Sensor Kebocoran Air</span><strong style="font-size:13px;">KERING (AMAN)</strong></div>
+                <div class="metric-item"><span>Total Daya Beban</span><strong id="iotWatt">24.0 W</strong></div>
               </div>
             </div>
           </div>
@@ -628,11 +684,15 @@
                 <label><span>Duty Cycle (D)</span><strong id="dutyVal">60%</strong></label>
                 <input type="range" id="dutySlider" min="20" max="80" value="60" oninput="drawScope()" />
               </div>
-              <p style="font-size:12.5px; color:var(--text-muted);">Frekuensi switching: <strong>1 kHz – 50 kHz</strong> | Input: <strong>12V DC</strong> | Estimasi Output: <strong id="voutEst" style="color:var(--accent-teal);">75.0 V DC</strong></p>
+              <div class="control-row">
+                <label><span>Variasi Frekuensi Switching</span><strong id="freqVal">1 kHz</strong></label>
+                <input type="range" id="freqSlider" min="1" max="10" value="4" oninput="drawScope()" />
+              </div>
+              <p style="font-size:12.5px; color:var(--text-muted);">Input: <strong>12V DC</strong> | Estimasi Tegangan Output: <strong id="voutEst" style="color:var(--accent-teal);">75.0 V DC</strong></p>
             </div>
             <div class="sim-card">
-              <h4>[GELOMBANG PWM & TEGANGAN KELUARAN]</h4>
-              <canvas id="scopeCanvas" width="420" height="140" style="width:100%; background:#040811; border-radius:8px; border:1px solid var(--border);"></canvas>
+              <h4>[OSILOSKOP PWM & TEGANGAN KELUARAN]</h4>
+              <canvas id="scopeCanvas" width="460" height="165" style="width:100%; background:#040811; border-radius:8px; border:1px solid var(--border);"></canvas>
             </div>
           </div>
         </div>
@@ -641,12 +701,12 @@
   </section>
 
   <!-- Proyek Unggulan (STAR Case Studies) -->
-  <section id="proyek">
+  <section id="proyek" class="reveal">
     <div class="container">
       <div class="sec-head">
         <div class="sec-tag">// ENGINEERING CASE STUDIES</div>
         <h2>Studi Kasus Proyek & Purwarupa</h2>
-        <p>Klik <strong>"Studi Kasus (STAR)"</strong> pada setiap proyek untuk melihat latar belakang masalah, pendekatan rekayasa, dan hasil yang dicapai.</p>
+        <p>Klik <strong>"Studi Kasus (STAR)"</strong> pada setiap kartu untuk melihat rincian masalah teknis, solusi rekayasa, dan hasil yang dicapai.</p>
       </div>
 
       <div class="filter-bar">
@@ -660,69 +720,49 @@
     </div>
   </section>
 
-  <!-- Tech Stack & Tools -->
-  <section id="stack">
+  <!-- Meta Proof: How This Website Was Engineered -->
+  <section id="arsitektur" class="reveal">
     <div class="container">
-      <div class="sec-head">
-        <div class="sec-tag">// TECHNICAL TOOLKIT</div>
-        <h2>Perangkat Keras, Software & Standar Teknis</h2>
-      </div>
-      <div class="stack-grid">
-        <div class="stack-box">
-          <h4>01. ELECTRICAL & SOLAR</h4>
-          <ul>
-            <li>Panel Kontrol Kontaktor & TOR</li>
-            <li>Proteksi MCB 1-Fasa & 3-Fasa</li>
-            <li>Sistem PLTS Off-Grid & SCC</li>
-            <li>Perakitan Baterai 18650 12V</li>
-            <li>Standar Keselamatan PUIL</li>
-          </ul>
-        </div>
-        <div class="stack-box">
-          <h4>02. EMBEDDED & SENSORS</h4>
-          <ul>
-            <li>ESP32-S3, ESP8266, Arduino</li>
-            <li>Sensor Tegangan DC 0–25V</li>
-            <li>DS18B20 Waterproof & DHT22</li>
-            <li>MQ-135, BME280, Water Level</li>
-            <li>Rangkaian Analog BC547 & NTC</li>
-          </ul>
-        </div>
-        <div class="stack-box">
-          <h4>03. SIMULATION & CAD</h4>
-          <ul>
-            <li>PSIM (Power Electronics)</li>
-            <li>Proteus (PCB & Mikrokontroler)</li>
-            <li>Single Line Diagram (SLD)</li>
-            <li>Wiring Diagram Panel Kontrol</li>
-            <li>Arduino IDE & PlatformIO</li>
-          </ul>
-        </div>
-        <div class="stack-box">
-          <h4>04. IOT & WEB TELEMETRY</h4>
-          <ul>
-            <li>Protokol MQTT (EMQX / HiveMQ)</li>
-            <li>HTML5, CSS3, JavaScript</li>
-            <li>Real-Time Watt Charting</li>
-            <li>Web Speech Voice Control</li>
-            <li>Git & GitHub Version Control</li>
-          </ul>
+      <div class="arch-banner">
+        <div class="sec-tag">// META ENGINEERING PROOF — ABOUT THIS WEBSITE</div>
+        <h2 style="font-size:24px; margin-bottom:6px;">Website Ini Dirancang & Dikodekan Sendiri Tanpa Template</h2>
+        <p style="font-size:14px; color:var(--text-muted); max-width:760px;">
+          Sebagai bagian dari keahlian <em>Full-Stack IoT & Web Interface</em>, seluruh struktur antarmuka, animasi skematik HTML5 Canvas, konsol perintah CLI, hingga optimasi SEO terstruktur pada situs ini dibangun secara mandiri tanpa bergantung pada pustaka pihak ketiga yang berat.
+        </p>
+        <div class="arch-grid">
+          <div class="arch-item">
+            <strong>0 Dependencies</strong>
+            <span>100% Native HTML5, CSS3 & Vanilla JS tanpa framework eksternal agar muat instan.</span>
+          </div>
+          <div class="arch-item">
+            <strong>4x Live Canvas</strong>
+            <span>Rendering grafis real-time untuk jalur PCB, aliran daya PLTS, grafik Watt & osiloskop.</span>
+          </div>
+          <div class="arch-item">
+            <strong>Interactive CLI</strong>
+            <span>Konsol perintah bawaan (Ctrl+K) untuk navigasi cepat layaknya sistem Linux/Embedded.</span>
+          </div>
+          <div class="arch-item">
+            <strong>Schema.org SEO</strong>
+            <span>Terintegrasi JSON-LD Person, Open Graph & Canonical untuk pengindeksan Google.</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Kontak -->
-  <section id="kontak">
+  <section id="kontak" class="reveal">
     <div class="container">
       <div class="sec-head">
         <div class="sec-tag">// READY TO COLLABORATE</div>
         <h2>Hubungi & Terhubung</h2>
-        <p>Siap berdiskusi untuk peluang magang industri, posisi junior engineer kelistrikan/PLTS/IoT, maupun proyek kolaborasi teknis.</p>
+        <p>Terbuka untuk kesempatan magang industri, posisi junior engineer kelistrikan/PLTS/IoT, maupun proyek kolaborasi teknis.</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:12px;">
         <a href="https://www.linkedin.com/search/results/all/?keywords=Galang%20Lindu%20Aji" target="_blank" rel="noopener" class="btn-primary">LinkedIn: Galang Lindu Aji</a>
         <a href="https://github.com/galanglaptop25-cmyk" target="_blank" rel="noopener" class="btn-secondary">GitHub Repository</a>
+        <button class="btn-secondary" onclick="openTerminal()">&gt;_ Jalankan Perintah CLI</button>
         <button class="btn-secondary" onclick="window.print()">Simpan Portofolio (PDF)</button>
       </div>
     </div>
@@ -730,7 +770,7 @@
 
   <footer>
     <div class="container">
-      <p>© 2026 <strong>Galang Lindu Aji</strong> — Mahasiswa UNY D4 Teknik Elektro • Instalasi Listrik, Energi Panel Surya (PLTS) & IoT.</p>
+      <p>© 2026 <strong>Galang Lindu Aji</strong> — Mahasiswa UNY D4 Teknik Elektro • Custom-Engineered Interactive Portfolio.</p>
     </div>
   </footer>
 
@@ -745,8 +785,70 @@
     </div>
   </div>
 
+  <!-- Interactive Engineering CLI Terminal Modal -->
+  <div id="cliModal" class="modal-backdrop" onclick="if(event.target===this) closeTerminal()">
+    <div class="modal-box" style="max-width:660px;">
+      <div class="modal-head">
+        <h3 style="font-size:15px; font-family:var(--font-mono); color:var(--accent-teal);">galang@uny-elektro:~$ interactive-shell</h3>
+        <button class="modal-close" onclick="closeTerminal()">✕</button>
+      </div>
+      <div class="term-window">
+        <div id="termOutput" class="term-output">
+          <div class="term-line">Selamat datang di <strong>Galang Lindu Aji Engineering Shell v2.6</strong>.</div>
+          <div class="term-line" style="color:#94a3b8;">Ketik <span style="color:#fbbf24;">help</span> untuk melihat daftar perintah (contoh: <code>about</code>, <code>skills</code>, <code>plts</code>, <code>arch</code>, <code>theme</code>).</div>
+        </div>
+        <div class="term-input-row">
+          <span class="term-prompt">galang@uny:~$</span>
+          <input id="termInput" class="term-input" type="text" placeholder="ketik perintah lalu tekan Enter..." autocomplete="off" />
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Data Proyek dengan Format Studi Kasus Wawancara (STAR)
+    // 1. Scroll Progress & Reveal Observer
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('scrollProgress').style.width = pct + '%';
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 2. Spotlight Hover Tracking on Cards
+    document.addEventListener('mousemove', e => {
+      document.querySelectorAll('.spot-card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    // 3. Typewriter Role Effect
+    const roles = [
+      'Electrical Installation • Solar Energy (PLTS) & IoT Engineer',
+      'PUIL Control Panel Wiring • 3-Phase & 1-Phase Protection',
+      'ESP32-S3 Telemetry • Custom Full-Stack Web Dashboards'
+    ];
+    let rIdx = 0, cIdx = 0, deleting = false;
+    function typeLoop() {
+      const el = document.getElementById('typewriterText');
+      const current = roles[rIdx];
+      if (!deleting) {
+        el.textContent = current.slice(0, ++cIdx);
+        if (cIdx === current.length) { deleting = true; setTimeout(typeLoop, 2200); return; }
+      } else {
+        el.textContent = current.slice(0, --cIdx);
+        if (cIdx === 0) { deleting = false; rIdx = (rIdx + 1) % roles.length; }
+      }
+      setTimeout(typeLoop, deleting ? 28 : 48);
+    }
+    typeLoop();
+
+    // 4. Projects Data (STAR Format)
     const projects = [
       {
         cat: 'solar',
@@ -754,7 +856,7 @@
         title: 'Sistem PLTS Off-Grid & Proteksi Panel Surya',
         desc: 'Perancangan sistem pembangkit listrik tenaga surya mandiri menggunakan 3 panel surya, proteksi MCB 3-Fasa & 1-Fasa, 3 unit SCC, dan 3 paket baterai Lithium 18650 12V.',
         impact: 'Hasil: Suplai daya DC stabil dengan isolasi proteksi aman berstandar PUIL.',
-        problem: 'Kebutuhan catu daya mandiri yang aman dari arus hubung singkat dan memudahkan pemutusan jalur saat pemeliharaan panel surya maupun beban.',
+        problem: 'Kebutuhan catu daya mandiri yang aman dari arus hubung singkat serta memudahkan pemutusan jalur saat pemeliharaan panel surya maupun beban.',
         solution: 'Merancang arsitektur distribusi dengan MCB 3-Fasa pada sisi input array PV, 3 Solar Charge Controller terpisah untuk 3 bank baterai 18650 12V, serta step-down converter terproteksi MCB 1-Fasa.',
         specs: [
           'Komponen Utama: 3x Panel Surya, MCB 3-Fasa, 3x SCC, 3x Baterai Pack 18650 12V, MCB 1-Fasa.',
@@ -822,7 +924,7 @@
       const grid = document.getElementById('projGrid');
       const list = filter === 'all' ? projects : projects.filter(p => p.cat === filter);
       grid.innerHTML = list.map(p => `
-        <div class="proj-card">
+        <div class="proj-card spot-card">
           <div>
             <div class="proj-cat">${p.catLabel}</div>
             <h3>${p.title}</h3>
@@ -831,7 +933,7 @@
           </div>
           <div class="proj-footer">
             <span style="font-size:11px; font-family:var(--font-mono); color:var(--accent-blue);">ENGINEERING CASE</span>
-            <button class="btn-outline" onclick="openProjectModal(${projects.indexOf(p)})">Studi Kasus (STAR)</button>
+            <button class="btn-chip" onclick="openProjectModal(${projects.indexOf(p)})">Studi Kasus (STAR)</button>
           </div>
         </div>
       `).join('');
@@ -847,29 +949,22 @@
       const p = projects[index];
       document.getElementById('modalTitle').textContent = p.title;
       document.getElementById('modalBody').innerHTML = `
-        <div class="star-block">
-          <strong>[SITUATION & PROBLEM / TANTANGAN TEKNIS]</strong>
-          <span>${p.problem}</span>
-        </div>
-        <div class="star-block">
-          <strong>[ACTION & ENGINEERING SOLUTION / SOLUSI REKAYASA]</strong>
-          <span>${p.solution}</span>
-        </div>
-        <div class="star-block" style="border-color:rgba(0,229,168,0.35);">
-          <strong style="color:var(--accent-teal);">[RESULT & SPECIFICATIONS / HASIL & SPESIFIKASI]</strong>
+        <div class="star-block"><strong>[SITUATION & PROBLEM]</strong><span>${p.problem}</span></div>
+        <div class="star-block"><strong>[ENGINEERING SOLUTION]</strong><span>${p.solution}</span></div>
+        <div class="star-block" style="border-color:rgba(0,229,168,0.4);">
+          <strong style="color:var(--accent-teal);">[RESULT & SPECIFICATIONS]</strong>
           <span>${p.impact}</span>
           <ul class="modal-list">${p.specs.map(s => `<li>${s}</li>`).join('')}</ul>
         </div>
       `;
       document.getElementById('infoModal').classList.add('open');
     }
+    function closeModal() { document.getElementById('infoModal').classList.remove('open'); }
 
-    function closeModal() {
-      document.getElementById('infoModal').classList.remove('open');
-    }
-
-    // Simulator 1: Solar PV & MCB
+    // 5. Simulator 1: Solar PV + Animated Flow Canvas
     let mcbState = { mcb3: true, mcb1: true };
+    let flowOffset = 0;
+
     function toggleMcb(key) {
       mcbState[key] = !mcbState[key];
       const btn = document.getElementById(key + 'Btn');
@@ -898,7 +993,7 @@
         statusEl.textContent = 'ISOLASI PEMELIHARAAN';
         statusEl.style.color = 'var(--accent-amber)';
       } else if (!mcbState.mcb3) {
-        statusEl.textContent = 'MODE CADANGAN BATERAI';
+        statusEl.textContent = 'CADANGAN BATERAI';
         statusEl.style.color = 'var(--accent-blue)';
       } else {
         statusEl.textContent = 'AMAN • NORMAL';
@@ -906,8 +1001,80 @@
       }
     }
 
-    // Simulator 2: IoT 8-Channel Relay
+    function animateSolarFlow() {
+      const c = document.getElementById('solarFlowCanvas');
+      if (c) {
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        const nodes = [
+          { x: 24, y: 30, w: 95, h: 48, title: '3x SOLAR PV', sub: 'Array DC', color: '#fbbf24' },
+          { x: 180, y: 30, w: 95, h: 48, title: 'MCB 3-FASA', sub: mcbState.mcb3 ? 'CLOSED' : 'OPEN/TRIP', color: mcbState.mcb3 ? '#00e5a8' : '#f87171' },
+          { x: 336, y: 30, w: 100, h: 48, title: '3x SCC MPPT', sub: 'Charge Ctrl', color: '#38bdf8' },
+          { x: 336, y: 150, w: 100, h: 52, title: 'BAT 18650', sub: '3x 12V Pack', color: '#00e5a8' },
+          { x: 180, y: 150, w: 95, h: 52, title: 'MCB 1-FASA', sub: mcbState.mcb1 ? 'CLOSED' : 'OPEN/TRIP', color: mcbState.mcb1 ? '#00e5a8' : '#f87171' },
+          { x: 24, y: 150, w: 95, h: 52, title: 'ESP32 & LOAD', sub: mcbState.mcb1 ? 'ACTIVE' : 'OFFLINE', color: mcbState.mcb1 ? '#38bdf8' : '#64748b' }
+        ];
+
+        // Wires
+        ctx.lineWidth = 3;
+        // PV -> MCB3 -> SCC -> BAT
+        ctx.strokeStyle = mcbState.mcb3 ? '#00e5a8' : '#334155';
+        ctx.beginPath();
+        ctx.moveTo(119, 54); ctx.lineTo(180, 54);
+        ctx.moveTo(275, 54); ctx.lineTo(336, 54);
+        ctx.moveTo(386, 78); ctx.lineTo(386, 150);
+        ctx.stroke();
+
+        // BAT -> MCB1 -> LOAD
+        ctx.strokeStyle = mcbState.mcb1 ? '#38bdf8' : '#334155';
+        ctx.beginPath();
+        ctx.moveTo(336, 176); ctx.lineTo(275, 176);
+        ctx.moveTo(180, 176); ctx.lineTo(119, 176);
+        ctx.stroke();
+
+        // Moving electrons
+        flowOffset = (flowOffset + 1.5) % 24;
+        if (mcbState.mcb3) {
+          ctx.fillStyle = '#fbbf24';
+          for (let x = 122 + flowOffset; x < 332; x += 24) {
+            ctx.beginPath(); ctx.arc(x, 54, 3.5, 0, Math.PI * 2); ctx.fill();
+          }
+          for (let y = 82 + (flowOffset % 18); y < 146; y += 18) {
+            ctx.beginPath(); ctx.arc(386, y, 3.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        if (mcbState.mcb1) {
+          ctx.fillStyle = '#00e5a8';
+          for (let x = 330 - flowOffset; x > 124; x -= 24) {
+            ctx.beginPath(); ctx.arc(x, 176, 3.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // Draw boxes
+        nodes.forEach(n => {
+          ctx.fillStyle = '#0b1324';
+          ctx.strokeStyle = n.color;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(n.x, n.y, n.w, n.h, 8);
+          ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = 'bold 10.5px Consolas, monospace';
+          ctx.fillText(n.title, n.x + 8, n.y + 20);
+          ctx.fillStyle = n.color;
+          ctx.font = '10px Consolas, monospace';
+          ctx.fillText(n.sub, n.x + 8, n.y + 36);
+        });
+      }
+      requestAnimationFrame(animateSolarFlow);
+    }
+
+    // 6. Simulator 2: IoT 8-Channel Relay + Live Watt Chart + Voice
     const relays = [true, true, false, false, false, false, false, false];
+    const wattHistory = Array(26).fill(24);
+
     function renderRelays() {
       const grid = document.getElementById('relayGrid');
       grid.innerHTML = relays.map((on, i) => `
@@ -922,10 +1089,61 @@
     function toggleRelay(i) { relays[i] = !relays[i]; renderRelays(); }
     function toggleAllRelays(state) { relays.fill(state); renderRelays(); }
 
-    // Simulator 3: Scope
+    setInterval(() => {
+      const count = relays.filter(Boolean).length;
+      const jitter = count > 0 ? (Math.random() * 1.4 - 0.7) : 0;
+      wattHistory.push(Math.max(0, count * 12 + jitter));
+      wattHistory.shift();
+      drawWattChart();
+    }, 900);
+
+    function drawWattChart() {
+      const c = document.getElementById('wattChartCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      ctx.strokeStyle = '#162238'; ctx.lineWidth = 1;
+      for (let y = 25; y < c.height; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); }
+
+      ctx.strokeStyle = '#00e5a8'; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      const step = c.width / (wattHistory.length - 1);
+      wattHistory.forEach((w, idx) => {
+        const x = idx * step;
+        const y = c.height - 14 - (w / 105) * (c.height - 28);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    function startVoiceDemo() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const status = document.getElementById('voiceStatus');
+      if (!SpeechRec) {
+        status.textContent = 'Browser ini tidak mendukung Web Speech API (gunakan Chrome/Edge).';
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = 'id-ID';
+      status.textContent = 'Mendengarkan perintah suara...';
+      rec.onresult = e => {
+        const cmd = e.results[0][0].transcript.toLowerCase();
+        status.textContent = `Terdengar: "${cmd}"`;
+        if (cmd.includes('nyalakan semua') || cmd.includes('turn on all')) toggleAllRelays(true);
+        else if (cmd.includes('matikan semua') || cmd.includes('turn off all')) toggleAllRelays(false);
+        else if (cmd.includes('satu') || cmd.includes('1')) toggleRelay(0);
+      };
+      rec.onerror = () => { status.textContent = 'Izin mikrofon belum aktif atau suara tidak terdeteksi.'; };
+      rec.start();
+    }
+
+    // 7. Simulator 3: Oscilloscope
     function drawScope() {
       const duty = parseInt(document.getElementById('dutySlider').value, 10);
+      const freq = parseInt(document.getElementById('freqSlider').value, 10);
       document.getElementById('dutyVal').textContent = duty + '%';
+      document.getElementById('freqVal').textContent = freq + ' kHz';
       const gain = (1 + duty / 100) / Math.pow(1 - duty / 100, 2);
       document.getElementById('voutEst').textContent = (12 * gain).toFixed(1) + ' V DC';
 
@@ -933,32 +1151,24 @@
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      ctx.strokeStyle = '#162238';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#162238'; ctx.lineWidth = 1;
       for (let x = 0; x < canvas.width; x += 30) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
       for (let y = 0; y < canvas.height; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
 
-      ctx.strokeStyle = '#00e5a8';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#00e5a8'; ctx.lineWidth = 2;
       ctx.beginPath();
-      const period = 84;
+      const period = Math.max(36, 150 - freq * 11);
       const highW = (duty / 100) * period;
       for (let x = 0; x < canvas.width; x += period) {
-        ctx.moveTo(x, 110);
-        ctx.lineTo(x, 45);
-        ctx.lineTo(x + highW, 45);
-        ctx.lineTo(x + highW, 110);
-        ctx.lineTo(x + period, 110);
+        ctx.moveTo(x, 130); ctx.lineTo(x, 52);
+        ctx.lineTo(x + highW, 52); ctx.lineTo(x + highW, 130);
+        ctx.lineTo(x + period, 130);
       }
       ctx.stroke();
 
-      const outY = Math.max(14, 115 - (duty * 1.1));
-      ctx.strokeStyle = '#fbbf24';
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath();
-      ctx.moveTo(0, outY);
-      ctx.lineTo(canvas.width, outY);
-      ctx.stroke();
+      const outY = Math.max(16, 132 - (duty * 1.3));
+      ctx.strokeStyle = '#fbbf24'; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(0, outY); ctx.lineTo(canvas.width, outY); ctx.stroke();
       ctx.setLineDash([]);
     }
 
@@ -968,56 +1178,101 @@
       btn.classList.add('active');
       document.getElementById('tab-' + id).classList.add('active');
       if (id === 'dcdc') drawScope();
+      if (id === 'iot') drawWattChart();
     }
 
-    // Bilingual Toggle
+    // 8. Interactive CLI Terminal (Ctrl+K)
+    function openTerminal() {
+      document.getElementById('cliModal').classList.add('open');
+      setTimeout(() => document.getElementById('termInput').focus(), 60);
+    }
+    function closeTerminal() { document.getElementById('cliModal').classList.remove('open'); }
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openTerminal();
+      } else if (e.key === 'Escape') {
+        closeTerminal(); closeModal();
+      }
+    });
+
+    const termCommands = {
+      help: 'Perintah tersedia: <span style="color:#00e5a8">about</span>, <span style="color:#00e5a8">skills</span>, <span style="color:#00e5a8">plts</span>, <span style="color:#00e5a8">iot</span>, <span style="color:#00e5a8">arch</span>, <span style="color:#00e5a8">theme</span>, <span style="color:#00e5a8">clear</span>',
+      about: 'Galang Lindu Aji — Mahasiswa UNY (Universitas Negeri Yogyakarta) Program Studi D4 Teknik Elektro. Fokus pada Instalasi Listrik PUIL, Energi Panel Surya (PLTS), dan Sistem IoT.',
+      skills: '1) Instalasi Panel Kontaktor & Proteksi MCB 1/3-Fasa (PUIL) | 2) PLTS Off-Grid & Baterai 18650 | 3) ESP32-S3, MQTT & Custom Web Dashboard | 4) Power Electronics (PSIM/Proteus).',
+      plts: 'Visi Teknologi Masa Depan: Pengembangan sistem PLTS terintegrasi MPPT, penyimpanan baterai Lithium 18650, dan pemantauan efisiensi energi berbasis IoT.',
+      iot: 'Galtech IoT: Kontrol 8-channel relay, 4x sensor tegangan DC 0-25V, water level alarm, EMQX Cloud MQTT, serta Web Speech Voice Command.',
+      arch: 'Arsitektur Web: 100% Custom Vanilla HTML5/CSS3/JS, 0 external frameworks, 4x HTML5 Canvas real-time simulation, Schema.org JSON-LD SEO.',
+      theme: () => { toggleTheme(); return 'Tema antarmuka berhasil diubah.'; }
+    };
+
+    document.getElementById('termInput').addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      const raw = e.target.value.trim();
+      const cmd = raw.toLowerCase();
+      const out = document.getElementById('termOutput');
+      if (!raw) return;
+
+      out.innerHTML += `<div class="term-line"><span class="term-prompt">galang@uny:~$</span> ${raw}</div>`;
+      if (cmd === 'clear') {
+        out.innerHTML = '';
+      } else if (termCommands[cmd]) {
+        const res = typeof termCommands[cmd] === 'function' ? termCommands[cmd]() : termCommands[cmd];
+        out.innerHTML += `<div class="term-line" style="color:#cbd5e1;">${res}</div>`;
+      } else {
+        out.innerHTML += `<div class="term-line" style="color:#f87171;">Perintah tidak dikenali: '${raw}'. Ketik 'help' untuk bantuan.</div>`;
+      }
+      e.target.value = '';
+      out.scrollTop = out.scrollHeight;
+    });
+
+    // 9. Theme & Language Toggles
+    function toggleTheme() { document.body.classList.toggle('light-theme'); }
+
     let isEn = false;
     const dict = {
       en: {
-        navWhy: 'Why Hire Me', navSkills: 'Electrical & Solar', navLab: 'Live Simulator', navProjects: 'Case Studies (5)', navStack: 'Tools',
-        btnPrint: 'Print Profile',
+        navWhy: 'Why Hire Me', navSkills: 'Electrical & Solar', navLab: 'Live Simulator', navProjects: 'Case Studies (5)', navArch: 'Web Architecture',
         uniLabel: 'UNY Student — D4 Electrical Engineering (Applied Bachelor)',
-        heroRole: 'Electrical Installation Specialist • Solar Energy (PLTS) & IoT Engineer',
-        heroDesc: 'Applied engineering student combining hands-on <strong>Electrical Installation & Protection Systems</strong> compliant with <strong>PUIL</strong> standards (contactor control panels, 3-Phase/1-Phase MCBs, SLD, and grounding) with future-focused <strong>Solar PV Energy (PLTS)</strong> and <strong>ESP32-S3 IoT</strong> automation.',
-        btnLab: 'Test Solar & IoT Simulator', btnProj: 'View Project Case Studies', btnHire: 'Contact Me',
-        stat1: 'Applied Electrical Eng.', stat2: 'Installation & Solar PV', stat3: 'Hardware to Web IoT',
+        heroDesc: 'Applied engineering student combining hands-on <strong>Electrical Installation & Protection Systems</strong> compliant with <strong>PUIL</strong> standards (contactor control panels, 3-Phase/1-Phase MCBs, SLD, grounding) with future-focused <strong>Solar PV Energy (PLTS)</strong> and <strong>ESP32-S3 IoT & Custom Web Telemetry</strong>.',
+        btnLab: 'Test Interactive Simulator', btnPrint: 'Print Profile (PDF)',
+        stat1: 'Applied Electrical Eng.', stat2: 'Installation & Solar PV', stat3: 'Control Panels to Web',
         whyTitle: 'Why Add Me to Your Engineering Team?',
-        whySub: 'Trained in UNY’s applied D4 Electrical Engineering program, I execute projects from schematic design to real-load testing.',
-        v1Title: 'Hands-On Field Execution & Troubleshooting',
-        v1Desc: 'Experienced in industrial contactor control panel wiring, phase-to-ground measurements, and systematic fault troubleshooting across power and microcontroller circuits.',
-        v2Title: 'End-to-End System Integration (Hardware to Cloud)',
-        v2Desc: 'Capable of bridging power circuits, industrial sensors, ESP32-S3 firmware, MQTT brokers, and responsive web monitoring dashboards.',
-        v3Title: 'Forward-Looking Solar PV & Smart Grid Focus',
-        v3Desc: 'Driven by clean energy transition, focusing on Off-Grid/Hybrid Solar PV, Lithium battery packs, and high-efficiency power converters.',
+        whySub: 'Trained in UNY’s applied D4 Electrical Engineering program and experienced in custom software interfaces, I bridge physical electrical systems with modern digital control.',
+        v1Title: 'Skilled in Electrical Installation & Troubleshooting',
+        v1Desc: 'Experienced in industrial contactor control panel wiring, Single Line Diagrams (SLD), 1-Phase/3-Phase MCB protection testing, and systematic fault troubleshooting.',
+        v2Title: 'Custom Hardware & Web Interface Engineering',
+        v2Desc: 'Not only assembling ESP32-S3 hardware and sensors, but also coding firmware, MQTT brokers, and real-time web dashboards like this custom-built portfolio.',
+        v3Title: 'Future Vision in Solar PV Energy (PLTS)',
+        v3Desc: 'Driven by clean energy transition, focusing on Off-Grid/Hybrid Solar PV, 18650 Lithium battery packs, and high-efficiency DC-DC converters.',
         skillTitle: 'Electrical Installation Expertise & Solar Energy Vision',
         skillSub: 'Combining safety-certified electrical installation fundamentals with renewable solar innovation.',
         c1Title: 'Electrical Installation & Protection Systems (PUIL)',
-        c1Desc: 'Skilled in industrial motor & distribution control panels (DOL, Star-Delta, magnetic contactors, TOR), Single Line Diagrams (SLD), 1-Phase & 3-Phase MCB sizing, and grounding checks.',
+        c1Desc: 'Skilled in industrial motor & distribution control panels (DOL, Star-Delta, magnetic contactors, TOR), SLD reading, 1-Phase & 3-Phase MCB sizing, and grounding verification.',
         c2Title: 'Future Vision: Solar PV Energy (PLTS) & Smart Grid',
         c2Desc: 'Focused on Off-Grid & Hybrid solar power systems, 18650 Lithium battery packs, MPPT charge controllers, and real-time ESP32-S3 MQTT energy telemetry.'
       },
       id: {
-        navWhy: 'Keunggulan', navSkills: 'Instalasi & PLTS', navLab: 'Live Simulator', navProjects: 'Studi Kasus (5)', navStack: 'Tools',
-        btnPrint: 'Cetak Profil',
+        navWhy: 'Keunggulan', navSkills: 'Instalasi & PLTS', navLab: 'Live Simulator', navProjects: 'Studi Kasus (5)', navArch: 'Arsitektur Web',
         uniLabel: 'Mahasiswa UNY — D4 Teknik Elektro (Sarjana Terapan)',
-        heroRole: 'Electrical Installation Specialist • Solar Energy (PLTS) & IoT Engineer',
-        heroDesc: 'Mahasiswa vokasi terapan yang menggabungkan ketelitian praktik <strong>Instalasi Listrik & Sistem Proteksi</strong> berstandar <strong>PUIL</strong> (panel kontrol kontaktor, MCB 3-Fasa/1-Fasa, SLD, dan grounding) dengan pengembangan teknologi masa depan pada <strong>Energi Panel Surya (PLTS)</strong> serta sistem otomasi & telemetri <strong>IoT ESP32-S3</strong>.',
-        btnLab: 'Coba Simulator PLTS & IoT', btnProj: 'Lihat Studi Kasus Proyek', btnHire: 'Hubungi Saya',
-        stat1: 'Vokasi Teknik Elektro', stat2: 'Instalasi & Energi Surya', stat3: 'Hardware hingga Web IoT',
+        heroDesc: 'Mahasiswa vokasi terapan yang memadukan praktik <strong>Instalasi Listrik & Sistem Proteksi</strong> berstandar <strong>PUIL</strong> (panel kontrol kontaktor, MCB 3-Fasa/1-Fasa, SLD, grounding) dengan pengembangan teknologi masa depan pada <strong>Energi Panel Surya (PLTS)</strong> serta ekosistem <strong>IoT ESP32-S3 & Custom Web Telemetry</strong>.',
+        btnLab: 'Uji Simulator Interaktif', btnPrint: 'Cetak Profil (PDF)',
+        stat1: 'Vokasi Teknik Elektro', stat2: 'Instalasi & Energi Surya', stat3: 'Panel Listrik hingga Web',
         whyTitle: 'Mengapa Memilih Saya di Tim Teknik Anda?',
-        whySub: 'Sebagai mahasiswa D4 Teknik Elektro UNY yang berorientasi pada praktik lapangan, saya terbiasa mengeksekusi sistem dari tahap perancangan skematik hingga pengujian beban nyata.',
-        v1Title: 'Siap Praktik Lapangan & Troubleshooting',
-        v1Desc: 'Terbiasa merakit pengawatan panel kontrol kontaktor, mengukur tegangan antar-fasa & grounding, serta melakukan pelacakan gangguan (troubleshooting) pada rangkaian daya maupun mikrokontroler.',
-        v2Title: 'Integrasi Sistem Utuh (Hardware ke Cloud)',
-        v2Desc: 'Mampu menghubungkan sisi kelistrikan tegangan kerja, sensor industri, firmware ESP32-S3, broker MQTT, hingga antarmuka dashboard monitoring web secara mandiri.',
-        v3Title: 'Adaptif terhadap Teknologi PLTS & Smart Grid',
-        v3Desc: 'Memiliki ketertarikan kuat pada transisi energi terbarukan (Panel Surya Off-Grid/Hybrid, manajemen baterai Lithium, dan konverter daya efisiensi tinggi).',
+        whySub: 'Sebagai mahasiswa D4 Teknik Elektro UNY yang terbiasa dengan praktik laboratorium maupun pengembangan perangkat lunak, saya mampu menjembatani sistem kelistrikan fisik dengan kontrol digital modern.',
+        v1Title: 'Terampil Instalasi Listrik & Troubleshooting',
+        v1Desc: 'Terbiasa merakit pengawatan panel kontrol kontaktor, membaca Single Line Diagram (SLD), menguji proteksi MCB 1-Fasa/3-Fasa, dan melacak gangguan rangkaian dengan sistematis.',
+        v2Title: 'Membangun Sistem & Antarmuka Sendiri',
+        v2Desc: 'Tidak hanya merakit hardware ESP32-S3 dan sensor, tetapi juga mampu memprogram firmware, broker MQTT, hingga dashboard web real-time seperti website portofolio ini.',
+        v3Title: 'Fokus Masa Depan pada Energi Panel Surya',
+        v3Desc: 'Memiliki visi kuat pada pengembangan teknologi PLTS (Off-Grid/Hybrid), manajemen baterai Lithium 18650, serta konverter daya DC-DC efisiensi tinggi.',
         skillTitle: 'Keahlian Instalasi Listrik & Visi Energi Panel Surya',
-        skillSub: 'Perpaduan fondasi instalasi tenaga listrik berstandar keselamatan dengan inovasi energi surya masa depan.',
+        skillSub: 'Kombinasi ketelitian standar keselamatan ketenagalistrikan dengan inovasi energi terbarukan.',
         c1Title: 'Instalasi Listrik & Sistem Proteksi (Standar PUIL)',
-        c1Desc: 'Terampil dalam merangkai panel kontrol motor dan distribusi (DOL, Star-Delta, kontaktor magnetik, TOR, push button & pilot lamp), membaca Single Line Diagram (SLD), penentuan kapasitas MCB 1-Fasa & 3-Fasa, serta pemeriksaan pembumian (grounding).',
+        c1Desc: 'Menguasai pengawatan panel kontrol motor dan distribusi (DOL, Star-Delta, kontaktor magnetik, TOR, push button & pilot lamp), pembacaan SLD, penentuan rating MCB 1-Fasa & 3-Fasa, serta verifikasi pembumian (grounding).',
         c2Title: 'Visi Masa Depan: Energi Panel Surya (PLTS) & Smart Grid',
-        c2Desc: 'Berfokus pada pengembangan pembangkit listrik tenaga surya (Off-Grid & Hybrid), perancangan paket baterai Lithium 18650, MPPT/Solar Charge Controller, serta integrasi monitoring daya berbasis IoT (ESP32-S3 & MQTT) untuk efisiensi energi.'
+        c2Desc: 'Berfokus pada pengembangan pembangkit listrik tenaga surya (Off-Grid & Hybrid), perancangan baterai Lithium 18650, MPPT/Solar Charge Controller, serta integrasi monitoring daya berbasis IoT (ESP32-S3 & MQTT).'
       }
     };
 
@@ -1031,19 +1286,18 @@
       });
     }
 
-    // Subtle PCB Trace Background Animation
+    // 10. Subtle PCB Trace Background Animation
     const pcb = document.getElementById('pcbCanvas');
     const pctx = pcb.getContext('2d');
     function resizePcb() { pcb.width = window.innerWidth; pcb.height = 560; }
     window.addEventListener('resize', resizePcb);
     resizePcb();
 
-    const traces = Array.from({ length: 18 }, (_, i) => ({
-      x: (i * 90) % 1200, y: (i * 47) % 500, vx: (i % 2 === 0 ? 0.6 : -0.6)
+    const traces = Array.from({ length: 20 }, (_, i) => ({
+      x: (i * 85) % 1200, y: (i * 45) % 500, vx: (i % 2 === 0 ? 0.65 : -0.65)
     }));
     function animatePcb() {
-      pctx.fillStyle = 'rgba(5, 10, 20, 0.14)';
-      pctx.fillRect(0, 0, pcb.width, pcb.height);
+      pctx.clearRect(0, 0, pcb.width, pcb.height);
       pctx.fillStyle = '#00e5a8';
       traces.forEach(t => {
         t.x += t.vx;
@@ -1054,9 +1308,12 @@
       requestAnimationFrame(animatePcb);
     }
 
+    // Init
     renderProjects();
     renderRelays();
     updateSolarSim();
+    animateSolarFlow();
+    drawWattChart();
     drawScope();
     animatePcb();
   </script>
